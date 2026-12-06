@@ -128,7 +128,7 @@ export function HomeReel(ctx) {
         </div>
 
         <a class="homereel__play" data-reveal style="--d:.4s" href="${ctx.url(`proyecto:${first.slug}`)}" data-play aria-label="${esc(ctx.t('home.playLabel'))}: ${esc(first.title)}" data-label="${esc(ctx.t('home.playLabel'))}">
-          <span class="homereel__aro homereel__aro--3"></span><span class="homereel__aro homereel__aro--2"></span><span class="homereel__aro homereel__aro--1"></span>
+          <span class="homereel__nebula" aria-hidden="true"></span><span class="homereel__aro"></span>
           <span class="homereel__play-txt">${esc(ctx.t('home.play'))}</span>
         </a>
 

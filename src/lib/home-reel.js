@@ -134,7 +134,7 @@ export function initHomeReel(root) {
       }
     }
 
-    bar.style.transform = `scaleX(${Math.min(1, el / target).toFixed(4)})`;
+    bar.style.clipPath = `inset(0 ${(100 - Math.min(1, el / target) * 100).toFixed(2)}% 0 0 round 999px)`; // recorta (no estira): el degradado no se aplasta
     setFase(blur > 0.5 ? 'blur' : t < 374 ? 'focus' : 'lit');
   };
 
@@ -157,7 +157,7 @@ export function initHomeReel(root) {
   go(0, true);
   if (reduce || !logo) {
     setFase('lit');
-    bar.style.transform = 'scaleX(1)';
+    bar.style.clipPath = "inset(0 0% 0 0 round 999px)";
     return;
   }
   // El logo se queda cerrado hasta que el proyecto termina

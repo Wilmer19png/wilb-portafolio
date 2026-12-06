@@ -15,7 +15,7 @@
   .fieldlabel label { font-family: var(--font-mono); font-size: var(--text-meta-sm); text-transform: uppercase; color: var(--tono-muted); }
 
   /* WorkCard: quieto y desenfocado; al pasar el mouse se enfoca (y en la fase 4 corre el video) */
-  .workcard { display: flex; flex-direction: column; gap: 18px; min-width: 0; width: var(--ancho, 100%); text-decoration: none; color: var(--tono-fg); }
+  .workcard { display: flex; flex-direction: column; gap: 12px; min-width: 0; width: var(--ancho, 100%); text-decoration: none; color: var(--tono-fg); }
   .workcard:hover { color: var(--tono-fg); }
   .workcard:focus-visible { outline: none; }
   .workcard:focus-visible .workcard__marco { box-shadow: 0 0 0 2px var(--tono-fg); }
