@@ -20,12 +20,13 @@ export function FieldLabel({ id, label, ...input }) {
 
 /** WorkCard: recuadro de un trabajo. Cinta de 4 colores encima, imagen quieta y desenfocada;
  *  al pasar el mouse se enfoca y corre el video (data-video). Título arriba, en una sola línea. */
-export function WorkCard({ href, line, poster = '', posters = [], video = '', category = '', width = '100%', height = '30vw', eager = false, delay = 0 }) {
+export function WorkCard({ href, line, poster = '', posters = [], video = '', category = '', catLabel = '', catColor = 'hueso', width = '100%', height = '30vw', eager = false, delay = 0 }) {
   const load = eager ? '' : ' loading="lazy"';
   let img = '<span class="workcard__vacio" aria-hidden="true"></span>';
   if (posters.length) img = `<span class="workcard__reels">${posters.map((p) => `<img src="${p}" alt="" decoding="async">`).join('')}</span>`;
   else if (poster) img = `<img src="${poster}" alt=""${load} decoding="async">`;
   return `<a class="workcard" href="${href}" style="--ancho:${width};--alto:${height}"${category ? ` data-cat="${category}"` : ''}${video ? ` data-video="${video}"` : ''}>
+      <span class="workcard__cab" aria-hidden="true" data-reveal style="--d:${delay}s"><b class="workcard__num"></b><span class="workcard__cat"><i style="background:var(--color-${catColor})"></i>${esc(catLabel)}</span></span>
       <span class="workcard__pie" data-reveal style="--d:${delay}s">${esc(line)}</span>
       <span class="workcard__cuadro" data-reveal style="--d:${(delay + 0.12).toFixed(2)}s">${Tape({ variant: 'marca' })}<span class="workcard__marco${posters.length ? ' workcard__marco--reels' : ''}">${img}${Grain()}</span></span>
     </a>`;

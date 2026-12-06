@@ -29,12 +29,22 @@
   /* Footer */
   .footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 28px var(--spacing-gutter) 36px; font-family: var(--font-mono); font-size: var(--text-meta); }
   .footer__izq { display: flex; align-items: center; gap: 16px; }
+
+  /* MenuMobile como en el prototipo: marca y «Cerrar» arriba, enlaces grandes al centro, idioma y tono abajo */
+  .menumobile__marca { font-family: var(--font-display); font-size: 28px; line-height: 1; text-transform: uppercase; text-decoration: none; color: inherit; }
+  .menumobile__cerrar { height: 46px; padding: 0 20px; background: var(--tono-fg); color: var(--tono-bg); border-color: var(--tono-fg); }
+  .menumobile__links { align-items: center; text-align: center; gap: 0; }
+  .menumobile__links a { font-size: clamp(3.4rem, 18vw, 6rem); line-height: .9; letter-spacing: 0; }
+  .menumobile__links a[aria-current='page'] { text-underline-offset: .04em; }
+  .menumobile__links a { padding-bottom: .04em; }
+  .menumobile__links::after { content: ""; width: 120px; height: var(--tape-height); margin-top: 28px; background: linear-gradient(90deg, var(--color-azul) 25%, var(--color-rojo) 0 50%, var(--color-naranja) 0 75%, var(--color-amarillo) 0); }
+  .menumobile__pie { justify-content: center; gap: 20px; }
   .footer__fosforo { text-decoration: none; border-bottom: 1px dashed currentColor; }
 
   @media (max-width: 900px) {
     .header__fila { grid-template-columns: 1fr auto; }
     .header__lado { display: none; }
-    .header__menu { display: inline-flex; }
+    .header__menu { display: inline-flex; height: 46px; padding: 0 20px; }
     .header .logo { width: min(260px, 58vw); height: 40px; }
   }
 }
@@ -164,15 +174,23 @@
   .allworkspill__op > span { width: 8px; height: 8px; }
 
   @media (max-width: 900px) {
-    .homereel { height: auto; min-height: 100svh; }
-    .homereel__contenido { padding-top: 84px; gap: 40px; }
-    .homereel__medio { flex-direction: column; align-items: flex-start; gap: 28px; }
-    .homereel__bio { flex-direction: column; gap: 12px; }
-    .homereel__bio div { max-width: 34ch; }
+    /* Inicio en celular: nombre arriba, Play al centro de la pantalla, reel y pie abajo */
+    .homereel { height: 100svh; min-height: 620px; }
+    .homereel__contenido { padding-top: 84px; gap: 24px; }
+    .homereel__medio { flex-direction: column; align-items: stretch; justify-content: space-between; gap: 24px; }
+    .homereel__bio { flex: none; flex-direction: column; gap: 10px; }
+    .homereel__bio div { max-width: 34ch; gap: 10px; }
+    .homereel__bio p { font-size: var(--text-meta-sm); }
     .homereel__play { width: 220px; height: 70px; align-self: center; }
-    .homereel__control { margin-left: 0; width: 100%; max-width: none; }
-    .homereel .footer { flex-direction: column; align-items: flex-start; }
-    .worksoverview { gap: 64px; padding-top: 48px; }
+    .homereel__control { flex: none; margin-left: 0; width: 100%; max-width: none; }
+    .homereel__progreso { height: 22px; }
+    .homereel__flecha { width: 44px; height: 44px; }
+    .homereel__barra { gap: 12px; }
+    .homereel .footer { flex-direction: row; align-items: center; }
+    .homereel .footer .signature { font-size: var(--text-meta-xs); }
+    /* Trabajos en celular: lista numerada, una pieza por fila */
+    .worksoverview { gap: 52px; padding: 48px var(--spacing-gutter) 0; counter-reset: obra; }
+    .worksoverview .workcard { counter-increment: obra; }
     .worksoverview__fila { flex-direction: column; padding: 0; gap: 64px; }
     .worksoverview__fila > .workcard, .worksoverview.is-filtrado .workcard { width: 100%; flex: none; }
     .worksoverview .workcard__marco, .worksoverview.is-filtrado .workcard__marco { height: 56vw; }

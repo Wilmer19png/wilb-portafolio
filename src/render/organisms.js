@@ -41,7 +41,7 @@ export function Header(ctx) {
       ${NavGroup({ label: ctx.t('nav.main'), items: items(main), className: 'header__lado' })}
       ${headerLogo(ctx)}
       ${NavGroup({ label: ctx.t('nav.secondary'), items: items(second), className: 'header__lado header__lado--der', extra: `${tono ? toneToggle(ctx) : ''}${langToggle(ctx)}` })}
-      ${Pill({ label: ctx.t('nav.menu'), attrs: 'data-menu-open aria-controls="menu-movil" aria-expanded="false"' }).replace('class="pill"', 'class="pill header__menu"')}
+      <button class="pill header__menu" type="button" data-menu-open aria-controls="menu-movil" aria-expanded="false">${esc(ctx.t('nav.menu'))}<span class="pill__icono" aria-hidden="true"></span></button>
     </div>
   </header>
   ${MenuMobile(ctx)}`;
@@ -54,13 +54,14 @@ export function MenuMobile(ctx) {
   return `<div class="menumobile" id="menu-movil" role="dialog" aria-modal="true" aria-label="${esc(ctx.t('nav.menu'))}" hidden>
     ${Tape()}
     <div class="menumobile__top">
-      ${langToggle(ctx)}
-      ${Pill({ label: ctx.t('nav.close'), attrs: 'data-menu-close' })}
+      <a class="menumobile__marca" href="${ctx.url('home')}">Wil B</a>
+      <button class="pill menumobile__cerrar" type="button" data-menu-close>${esc(ctx.t('nav.close'))}<span class="pill__x" aria-hidden="true"></span></button>
     </div>
     <nav class="menumobile__links" aria-label="${esc(ctx.t('nav.main'))}">
       ${[...main, ...second].map(([id, key]) => `<a href="${ctx.url(id)}"${isOn(ctx, id) ? ' aria-current="page"' : ''}>${esc(ctx.t(key))}</a>`).join('')}
     </nav>
     <div class="menumobile__pie">
+      ${langToggle(ctx)}
       ${tono ? toneToggle(ctx) : ''}
       ${ctx.page.id === 'sobre' ? LightSwitch({ href: ctx.url('historia'), label: ctx.t('footer.lightsOff') }) : ''}
     </div>
@@ -163,6 +164,7 @@ export function WorksOverview(ctx) {
     const m = mediaFor(p.slug);
     return WorkCard({
       href: ctx.url(`proyecto:${p.slug}`), line: workLine(p, ctx), category: p.category,
+      catLabel: ctx.t(`categories.${p.category}`), catColor: FILTER_COLORS[p.category],
       poster: m.preview?.poster ?? m.poster, posters: (m.reels ?? []).map((r) => r.poster), video: m.preview?.sd ?? '',
       width, height, eager: i === 0, delay: j * 0.14,
     });

@@ -53,9 +53,23 @@
   .signature__by { display: inline-flex; align-items: center; gap: 8px; vertical-align: middle; text-transform: uppercase; opacity: .8; color: inherit; text-decoration: none; transition: opacity .2s, color .2s; }
   .signature__by:hover, .signature__by:focus-visible { opacity: 1; color: var(--color-amarillo); }
 
+  /* Cabecera de la tarjeta en celular: número y categoría (en escritorio no se muestra) */
+  .workcard__cab { display: none; }
+
   @media (max-width: 900px) {
-    .chaptertitle { flex-direction: column; gap: 0; }
-    .chaptertitle > span:last-child { align-self: flex-end; }
+    /* Titular partido en una línea; si no cabe, la segunda parte baja a la derecha */
+    .chaptertitle { flex-wrap: wrap; gap: 0 16px; }
+    .chaptertitle > span:last-child { margin-left: auto; text-align: right; }
+
+    .worksoverview .workcard__cab {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+      padding-bottom: 10px; border-bottom: 1px solid var(--tono-line);
+    }
+    .workcard__num { font-family: var(--font-sans); font-weight: 700; font-size: 20px; }
+    .workcard__num::before { content: counter(obra, decimal-leading-zero); }
+    .workcard__cat { display: flex; align-items: center; gap: 8px; font-family: var(--font-sans); font-weight: 700; font-size: 15px; text-transform: uppercase; }
+    .workcard__cat i { width: 9px; height: 9px; border-radius: 50%; }
+    .worksoverview .workcard__pie { white-space: normal; letter-spacing: .03em; }
   }
 }
 

@@ -10,6 +10,11 @@
     transition: background-color .2s, color .2s, border-color .2s;
   }
   .pill:hover, .pill.is-on { background: var(--tono-fg); color: var(--tono-bg); border-color: var(--tono-fg); }
+  /* Iconos de la píldora del menú: dos rayas (abrir) y una equis (cerrar) */
+  .pill__icono { width: 18px; height: 9px; margin-left: 12px; border-block: 1.5px solid currentColor; box-sizing: border-box; }
+  .pill__x { position: relative; width: 12px; height: 12px; margin-left: 12px; }
+  .pill__x::before, .pill__x::after { content: ""; position: absolute; left: -1px; right: -1px; top: 50%; height: 1.5px; background: currentColor; transform: rotate(45deg); }
+  .pill__x::after { transform: rotate(-45deg); }
 
   /* LangToggle */
   .langtoggle { font-family: var(--font-mono); font-size: var(--text-meta-sm); white-space: nowrap; }
