@@ -135,3 +135,56 @@
   }
   @media (max-width: 560px) { .contacto__fila { grid-template-columns: 1fr; gap: 28px; } }
 }
+
+/* PLANTILLAS: App (RAKÜN Studio, Momento 3): propósito, ficha, descarga de la APK, funciones y capturas. */
+@layer components {
+  .app { display: flex; flex-direction: column; gap: 96px; padding-top: 24px; }
+  .app__intro { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--spacing-gutter); align-items: start; }
+  .app__texto { grid-column: 1 / 8; display: flex; flex-direction: column; gap: 18px; }
+  .app__texto p { margin: 0; max-width: 60ch; font-size: 17px; line-height: 1.55; color: var(--tono-muted); }
+  .app__texto .app__lead {
+    max-width: none; color: var(--tono-fg); font-family: var(--font-editorial); font-weight: 300;
+    font-size: var(--text-cita); line-height: var(--text-cita--line-height); text-wrap: balance;
+  }
+  .app__descarga { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding-top: 14px; }
+  .app__apk { gap: 10px; background: var(--color-naranja); color: var(--color-noche); }
+  .app__apk:hover { background: var(--color-amarillo); }
+  .app__nota { margin: 0; font-family: var(--font-mono); font-size: var(--text-meta-sm); color: var(--tono-muted); }
+  .app__texto .app__nota { font-size: var(--text-meta-sm); line-height: 1.4; }
+  .app__datos { grid-column: 9 / 13; display: flex; flex-direction: column; gap: 14px; }
+
+  .app__funciones { display: flex; flex-direction: column; gap: 28px; }
+  .app__funciones ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px var(--spacing-gutter); }
+  .app__funciones li { display: flex; flex-direction: column; gap: 10px; padding-top: 18px; border-top: 1.5px solid var(--tono-line); }
+  .app__funciones li:nth-child(4n + 1) { border-top-color: var(--color-azul); }
+  .app__funciones li:nth-child(4n + 2) { border-top-color: var(--color-rojo); }
+  .app__funciones li:nth-child(4n + 3) { border-top-color: var(--color-naranja); }
+  .app__funciones li:nth-child(4n + 4) { border-top-color: var(--color-amarillo); }
+  .app__funciones span { font-family: var(--font-mono); font-size: var(--text-meta); color: var(--tono-muted); }
+  .app__funciones b { font-family: var(--font-display); font-weight: 800; font-stretch: 72%; text-transform: uppercase; font-size: clamp(1.8rem, 2.8vw, 3rem); line-height: .9; letter-spacing: -.02em; }
+  .app__funciones p { margin: 0; max-width: 40ch; line-height: 1.5; color: var(--tono-muted); }
+
+  /* Capturas: una tira de teléfonos que se desliza de lado, en el orden del flujo */
+  .app__capturas { display: flex; flex-direction: column; gap: 28px; }
+  .app__capturas-cab { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  .app__tira {
+    list-style: none; margin: 0 calc(-1 * var(--spacing-gutter)); padding: 8px var(--spacing-gutter) 20px;
+    display: grid; grid-auto-flow: column; grid-auto-columns: clamp(180px, 19vw, 260px); gap: 20px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin;
+  }
+  .app__tira li { scroll-snap-align: start; display: flex; flex-direction: column; gap: 12px; }
+  .app__tira img {
+    display: block; width: 100%; height: auto; aspect-ratio: 432 / 960;
+    border-radius: 22px; border: 6px solid var(--color-grafito); background: var(--color-noche);
+    box-shadow: 0 0 0 1.5px var(--tono-line);
+  }
+  .app__tira span { font-family: var(--font-mono); font-size: var(--text-meta-sm); text-transform: uppercase; }
+  .app__tira b { color: var(--tono-muted); font-weight: 400; margin-right: 6px; }
+
+  @media (max-width: 900px) {
+    .app { gap: 64px; }
+    .app__texto, .app__datos { grid-column: 1 / -1; }
+    .app__funciones ol { grid-template-columns: 1fr; gap: 32px; }
+    .app__tira { grid-auto-columns: 62vw; }
+  }
+}
