@@ -37,13 +37,45 @@
   /* ---- Sobre mí ---- */
   .sobre { display: flex; flex-direction: column; gap: 96px; padding-top: 24px; }
   .sobre__intro { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--spacing-gutter); align-items: start; }
-  .sobre__retrato { grid-column: 1 / 5; margin: 0; display: flex; flex-direction: column; }
+  .sobre__retrato { grid-column: 1 / 5; margin: 0; padding: 14px 6px 0; }
+
+  /* Polaroid: papel hueso con el borde de abajo ancho, un poco torcida y pegada con la cinta de 4 colores.
+     La foto va en sepia con los colores de la marca; al pasar el mouse se endereza y recupera el color. */
+  .polaroid {
+    position: relative; display: flex; flex-direction: column;
+    padding: 14px 14px 0; background: var(--color-hueso); border-radius: 3px;
+    box-shadow: 0 1px 2px rgb(0 0 0 / .25), 0 18px 40px -12px rgb(0 0 0 / .55);
+    transform: rotate(-2.5deg); transition: transform .6s var(--ease-salida);
+  }
+  .polaroid:hover { transform: rotate(0) scale(1.015); }
+  .polaroid .tape {
+    position: absolute; top: -9px; left: 50%; z-index: 2; height: 18px;
+    transform: translateX(-50%) rotate(3deg); opacity: .88; gap: 0;
+  }
+  .polaroid .tape > span { width: 22px; }
+  .polaroid .tape > span:last-child { width: 22px; }
   .sobre__foto {
     position: relative; overflow: hidden; display: block; aspect-ratio: 4 / 5;
-    border-radius: 0 var(--radius-marco) var(--radius-marco) var(--radius-marco);
-    background: radial-gradient(110% 80% at 35% 25%, #6d5a43, #2a2118 55%, var(--color-noche));
+    background: var(--color-grafito);
   }
-  .sobre__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .sobre__foto img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%;
+    filter: grayscale(1) sepia(.55) contrast(1.1) brightness(1.06); transition: filter .8s var(--ease-enfoque);
+  }
+  /* Sepia de la casa: un velo suave de amarillo, naranja y rojo de la marca encima del sepia */
+  .sobre__foto::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light; opacity: .35;
+    background: linear-gradient(160deg, var(--color-amarillo), var(--color-naranja) 60%, var(--color-rojo));
+    transition: opacity .8s var(--ease-enfoque);
+  }
+  .polaroid:hover .sobre__foto img { filter: none; }
+  .polaroid:hover .sobre__foto::after { opacity: 0; }
+  .polaroid__pie {
+    height: 64px; display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-editorial); font-weight: 300; font-size: 26px; color: var(--color-grafito);
+  }
+  @media (prefers-reduced-motion: reduce) { .polaroid, .polaroid:hover { transform: rotate(-2.5deg); } }
+
   .sobre__texto { grid-column: 5 / 10; display: flex; flex-direction: column; gap: 18px; }
   .sobre__texto p { margin: 0; max-width: 58ch; font-size: 17px; line-height: 1.55; color: var(--tono-muted); }
   .sobre__texto .sobre__lead {
@@ -96,7 +128,8 @@
   @media (max-width: 900px) {
     .sobre { gap: 64px; }
     .sobre__retrato, .sobre__texto, .sobre__datos, .contacto__form, .contacto__info { grid-column: 1 / -1; }
-    .sobre__retrato { max-width: 420px; }
+    .sobre__retrato { max-width: 420px; padding: 14px 18px 8px; }
+    .polaroid { transform: rotate(-1.5deg); }
     .sobre__oficios { grid-template-columns: 1fr; gap: 32px; }
     .contacto { gap: 64px; }
   }

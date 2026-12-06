@@ -39,7 +39,7 @@ export function title(ctx) {
   return ChapterTitle({ left: ctx.t(`${k}.left`), right: ctx.t(`${k}.right`) });
 }
 
-// Sobre mí: retrato con grano, frase editorial, texto, datos en mono,
+// Sobre mí: retrato en polaroid (sepia de marca, a color al pasar el mouse) con grano, frase editorial, texto, datos en mono,
 // lo que hago en tres columnas y una cita que lleva a Contacto.
 export function about(ctx) {
   const t = (k) => esc(ctx.t(`about.${k}`));
@@ -47,8 +47,11 @@ export function about(ctx) {
   return `<article class="sobre">
     <div class="sobre__intro">
       <figure class="sobre__retrato" data-reveal>
+        <div class="polaroid">
         ${Tape({ variant: 'marca' })}
         <span class="sobre__foto"><img src="/media/sobre/retrato-800.webp" srcset="/media/sobre/retrato-800.webp 800w, /media/sobre/retrato-1400.webp 1400w" sizes="(max-width: 760px) 92vw, 34vw" width="800" height="1067" alt="${t('portrait')}" decoding="async">${Grain()}</span>
+        <figcaption class="polaroid__pie">Wil B</figcaption>
+        </div>
       </figure>
       <div class="sobre__texto">
         <p class="sobre__lead" data-reveal style="--d:.1s">${t('lead')}</p>

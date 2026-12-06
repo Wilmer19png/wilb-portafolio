@@ -76,7 +76,7 @@ export default {
     right: 'me',
     portrait: 'Backlit portrait of Wilmer Buriticá next to a dog',
     lead: 'I tell stories with my hands, in a world of automatic results.',
-    body1: 'I was born in La Plata, Huila, Colombia, in 1999. As a kid I drew all the time and wanted to be an illustrator. At university I found the camera, and in 2023, when AI arrived, I traded one dream for another.',
+    body1: 'I was born in La Plata, Huila, Colombia, in 1999. As a kid I drew all the time and wanted to be an illustrator. At university I found the camera, and in 2023, when AI arrived, I left illustration for film.',
     body2: 'Today I live in Pereira and work as a freelancer on music videos, documentaries and fiction, while building my own projects. I like being part of the whole process: from the idea to the final cut.',
     facts: 'Facts',
     origin: 'Origin',
@@ -94,7 +94,7 @@ export default {
     do1Text: 'I find the story and tell it with intent: the tone, the rhythm and the people in front of the camera.',
     do2Text: 'I paint with light. Every frame and every shadow is there because the story asks for it.',
     do3Text: 'The edit is where the story is written one last time. I cut by hand, shot by shot, until it breathes.',
-    quote: 'I traded one dream for another.',
+    quote: 'I’d rather ask for forgiveness than for permission.',
     cta: 'Let’s talk',
   },
   contact: {

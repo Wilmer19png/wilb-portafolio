@@ -76,7 +76,7 @@ export default {
     right: 'mí',
     portrait: 'Retrato de Wilmer Buriticá a contraluz, junto a un perro',
     lead: 'Cuento historias con las manos, en un mundo de resultados automáticos.',
-    body1: 'Nací en La Plata, Huila, en 1999. De niño dibujaba todo el tiempo y quería ser ilustrador. En la universidad encontré la cámara, y en 2023, cuando llegó la IA, cambié un sueño por otro.',
+    body1: 'Nací en La Plata, Huila, en 1999. De niño dibujaba todo el tiempo y quería ser ilustrador. En la universidad encontré la cámara, y en 2023, cuando llegó la IA, dejé la ilustración por el cine.',
     body2: 'Hoy vivo en Pereira y trabajo como freelancer en videoclip, documental y ficción, mientras levanto mis propios proyectos. Me gusta estar en todo el proceso: desde la idea hasta el último corte.',
     facts: 'Datos',
     origin: 'Origen',
@@ -94,7 +94,7 @@ export default {
     do1Text: 'Encuentro la historia y la cuento con intención: el tono, el ritmo y la gente frente a la cámara.',
     do2Text: 'Pinto con luz. Cada encuadre y cada sombra están ahí porque la historia los pide.',
     do3Text: 'En el montaje la historia se escribe por última vez. Corto a mano, plano a plano, hasta que respira.',
-    quote: 'Cambié un sueño por otro.',
+    quote: 'Prefiero pedir perdón que pedir permiso.',
     cta: 'Hablemos',
   },
   contact: {

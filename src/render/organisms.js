@@ -62,24 +62,24 @@ export function MenuMobile(ctx) {
     </nav>
     <div class="menumobile__pie">
       ${tono ? toneToggle(ctx) : ''}
-      ${LightSwitch({ href: ctx.url('historia'), label: ctx.t('footer.lightsOff') })}
+      ${ctx.page.id === 'sobre' ? LightSwitch({ href: ctx.url('historia'), label: ctx.t('footer.lightsOff') }) : ''}
     </div>
   </div>`;
 }
 
-/** Footer: créditos con el ojo de RAKÜN y la puerta a la historia.
- *  En el Inicio lleva el ecualizador de sonido y el interruptor «Apaga la luz». */
+/** Footer: créditos con el ojo de RAKÜN. En el Inicio lleva el ecualizador de sonido.
+ *  La puerta a la historia (el interruptor «Apaga la luz») vive solo en Sobre mí:
+ *  se descubre conociendo a Wilmer, no desde cualquier página. */
 export function Footer(ctx) {
   const credits = Signature({ websiteBy: ctx.t('footer.websiteBy') });
   if (ctx.page.id === 'home') {
     return `<footer class="footer footer--home">
       <div class="footer__izq">${SoundToggle({ labelOn: ctx.t('footer.soundOn'), labelOff: ctx.t('footer.soundOff') })}${credits}</div>
-      ${LightSwitch({ href: ctx.url('historia'), label: ctx.t('footer.lightsOff') })}
     </footer>`;
   }
   return `<footer class="footer">
     ${credits}
-    <a class="footer__fosforo" href="${ctx.url('historia')}" data-apagar>${esc(ctx.t('footer.match'))}</a>
+    ${ctx.page.id === 'sobre' ? LightSwitch({ href: ctx.url('historia'), label: ctx.t('footer.lightsOff') }) : ''}
   </footer>`;
 }
 

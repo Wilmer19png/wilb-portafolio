@@ -54,5 +54,5 @@ export function SoundToggle({ labelOn, labelOff }) {
 
 /** Signature: la firma del pie, «©2026 WILMER BURITICÁ · WEBSITE BY» y el ojo de RAKÜN. */
 export function Signature({ websiteBy }) {
-  return `<span class="signature">©2026 WILMER BURITICÁ <span class="signature__punto" aria-hidden="true">·</span> <span class="signature__by">${esc(websiteBy)} ${RakunEye()}</span></span>`;
+  return `<span class="signature">©2026 WILMER BURITICÁ <span class="signature__punto" aria-hidden="true">·</span> <a class="signature__by" href="https://rakundesigns.netlify.app" target="_blank" rel="noopener">${esc(websiteBy)} ${RakunEye()}</a></span>`;
 }
