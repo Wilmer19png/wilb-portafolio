@@ -6,7 +6,7 @@
   /* ChapterTitle: titular partido a los dos lados */
   .chaptertitle {
     margin: 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 24px;
-    font-family: var(--font-display); font-weight: 800; font-stretch: 72%; text-transform: uppercase;
+    font-family: var(--font-display); font-weight: 400; text-transform: uppercase;
     font-size: var(--text-display); line-height: var(--text-display--line-height); letter-spacing: var(--text-display--letter-spacing);
   }
 
@@ -76,7 +76,7 @@
 
   /* Credits: créditos del proyecto en mono */
   .credits { margin: 0; display: flex; flex-direction: column; gap: 14px; font-family: var(--font-mono); font-size: var(--text-meta); text-transform: uppercase; }
-  .credits dt { font-family: var(--font-display); font-weight: 800; }
+  .credits dt { font-family: var(--font-display); font-weight: 400; }
   .credits dd { margin: 2px 0 0; }
 
   /* YouTubeLite: portada + PLAY; al hacer clic se cambia por el reproductor */

@@ -18,8 +18,8 @@
   .menumobile__top { display: flex; justify-content: space-between; align-items: center; padding: 10px var(--spacing-gutter); min-height: 70px; box-sizing: border-box; }
   .menumobile__links { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 0 var(--spacing-gutter); }
   .menumobile__links a {
-    text-decoration: none; font-family: var(--font-display); font-weight: 800; font-stretch: 72%; text-transform: uppercase;
-    font-size: clamp(3rem, 15vw, 6rem); line-height: .9; letter-spacing: -.02em;
+    text-decoration: none; font-family: var(--font-display); font-weight: 400; text-transform: uppercase;
+    font-size: clamp(3rem, 15vw, 6rem); line-height: .9; letter-spacing: 0;
   }
   .menumobile__links a[aria-current='page'] { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: .12em; }
   .menumobile__pie { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 24px var(--spacing-gutter) 36px; }
@@ -59,7 +59,7 @@
   .homereel__contenido { position: relative; z-index: 5; height: 100%; box-sizing: border-box; padding: 104px var(--spacing-gutter) 26px; display: flex; flex-direction: column; }
   .homereel__medio { flex: 1; display: flex; justify-content: space-between; align-items: center; gap: 32px; }
   .homereel__bio { flex: 1 1 0; display: flex; gap: clamp(24px, 6vw, 86px); align-items: flex-start; }
-  .homereel__bio b { font-family: var(--font-display); font-weight: 800; font-size: var(--text-meta); text-transform: uppercase; }
+  .homereel__bio b { font-family: var(--font-display); font-weight: 400; font-size: var(--text-meta); text-transform: uppercase; }
   .homereel__bio div { display: flex; flex-direction: column; gap: 22px; max-width: 250px; }
   .homereel__bio p { margin: 0; font-family: var(--font-mono); font-size: var(--text-meta); line-height: 1.32; text-transform: uppercase; }
   .homereel__bio a { font-family: var(--font-mono); font-size: var(--text-meta); text-transform: uppercase; }

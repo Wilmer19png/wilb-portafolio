@@ -52,7 +52,7 @@
 
   /* Folio */
   .folio { font-family: var(--font-mono); font-size: var(--text-meta); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .folio b { font-family: var(--font-display); font-weight: 800; }
+  .folio b { font-family: var(--font-display); font-weight: 400; }
 
   /* LightSwitch */
   .lightswitch { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-family: var(--font-mono); font-size: var(--text-meta); text-transform: uppercase; }

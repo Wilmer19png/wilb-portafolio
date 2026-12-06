@@ -1,5 +1,5 @@
 // Entrada común de todas las páginas.
-import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource/anton-sc/400.css';
 import '@fontsource-variable/space-grotesk/wght.css';
 import '@fontsource/space-mono/400.css';
 import '@fontsource/space-mono/700.css';

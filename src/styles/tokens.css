@@ -15,14 +15,14 @@
   --color-rojo: #d62828;      /* REC, error */
 
   /* ---- Tipografía ---- */
-  --font-display: 'Archivo Variable', 'Arial Narrow', sans-serif;  /* titulares partidos (wdth 72 %, peso 800) */
+  --font-display: 'Anton SC', 'Arial Narrow', sans-serif;  /* titulares partidos (Anton SC, un solo peso) */
   --font-sans: 'Space Grotesk Variable', system-ui, sans-serif;    /* párrafos */
   --font-mono: 'Space Mono', ui-monospace, monospace;               /* menú, metadatos, pies */
   --font-editorial: 'DeFonte Reduced', 'Space Grotesk Variable', sans-serif; /* TODO: licencia DeFonte */
 
   --text-display: clamp(2.6rem, 5.6vw, 6.6rem);
   --text-display--line-height: 0.8;
-  --text-display--letter-spacing: -0.02em;
+  --text-display--letter-spacing: 0;
   --text-titulo: clamp(2rem, 3.6vw, 4.2rem);
   --text-titulo--line-height: 0.85;
   --text-cita: clamp(1.9rem, 3.4vw, 3.4rem);
@@ -47,10 +47,9 @@
   --duration-enfoque: 1.4s;
 }
 
-/* Fuentes condensadas: Archivo con ancho 72 % para los titulares */
+/* Titulares condensados: Anton SC */
 @utility font-display-cond {
   font-family: var(--font-display);
-  font-weight: 800;
-  font-stretch: 72%;
+  font-weight: 400;
   text-transform: uppercase;
 }

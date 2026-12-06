@@ -6,14 +6,13 @@ import { esc, Tape, Grain, RakunEye, ButtonPrimary } from './atoms.js';
 import { ChapterTitle, Credits, YouTubeLite, FieldLabel } from './molecules.js';
 import { mediaFor } from '../data/media.js';
 import { WHATSAPP } from '../data/contact.js';
-import { APK_URL, APK_SIZE, SHOTS } from '../data/app.js';
 import { Header, Footer, hasTone, HomeReel, WorksOverview, AllWorksPill, LogoIdent } from './organisms.js';
 export * from './system.js';
 
 // <head> común: título, descripción, enlaces entre idiomas (hreflang) y el tono guardado
 export function head(ctx) {
   const project = ctx.page.project ? bySlug(ctx.page.project) : null;
-  const TITLES = { home: 'home.title', trabajos: 'works.title', sobre: 'about.title', contacto: 'contact.title', app: 'app.title', historia: 'story.title', sistema: 'system.title' };
+  const TITLES = { home: 'home.title', trabajos: 'works.title', sobre: 'about.title', contacto: 'contact.title', historia: 'story.title', sistema: 'system.title' };
   const name = project ? project.title : ctx.t(TITLES[ctx.page.id]);
   const title = ctx.page.id === 'home' ? name : `${name} · ${ctx.t('meta.siteName')}`;
   // El tono claro se aplica antes de pintar para que no parpadee
@@ -34,7 +33,7 @@ export const footer = Footer;
 
 // Titular partido de cada página: <!--@title--> usa las claves <seccion>.left / .right
 export function title(ctx) {
-  const KEYS = { home: 'home', trabajos: 'works', sobre: 'about', contacto: 'contact', app: 'app', sistema: 'system' };
+  const KEYS = { home: 'home', trabajos: 'works', sobre: 'about', contacto: 'contact', sistema: 'system' };
   const k = KEYS[ctx.page.id];
   if (ctx.page.id === 'home') return ChapterTitle({ left: ctx.t('home.first'), right: ctx.t('home.last'), label: `${ctx.t('home.first')} ${ctx.t('home.last')}` });
   return ChapterTitle({ left: ctx.t(`${k}.left`), right: ctx.t(`${k}.right`) });
@@ -125,54 +124,6 @@ export function contact(ctx) {
       ] })}
     </aside>
   </div>`;
-}
-
-// App (Momento 3): RAKÜN Studio. Propósito, ficha, botón de descarga de la APK, funciones y capturas del flujo principal.
-export function appPage(ctx) {
-  const t = (k) => esc(ctx.t(`app.${k}`));
-  const funciones = ['f1', 'f2', 'f3', 'f4', 'f5', 'f6'];
-  return `<article class="app">
-    <div class="app__intro">
-      <div class="app__texto">
-        <p class="app__lead" data-reveal>${t('lead')}</p>
-        <p data-reveal style="--d:.1s">${t('body1')}</p>
-        <p data-reveal style="--d:.16s">${t('body2')}</p>
-        <div class="app__descarga" data-reveal style="--d:.22s">
-          <a class="buttonprimary app__apk" href="${APK_URL}" download="RAKUN-Studio.apk">${t('download')} <span aria-hidden="true">↓</span></a>
-          <p class="app__nota">Android · ${APK_SIZE} · ${t('downloadNote')}</p>
-        </div>
-      </div>
-      <aside class="app__datos" data-reveal style="--d:.28s" aria-label="${t('facts')}">
-        ${Tape({ variant: 'marca' })}
-        ${Credits({ items: [
-          [ctx.t('app.platform'), ctx.t('app.platformV')],
-          [ctx.t('app.tech'), ctx.t('app.techV')],
-          [ctx.t('app.user'), ctx.t('app.userV')],
-          [ctx.t('app.course'), ctx.t('app.courseV')],
-        ] })}
-      </aside>
-    </div>
-
-    <section class="app__funciones" aria-labelledby="app-funciones">
-      <h2 id="app-funciones" class="sobre__h2" data-reveal>${t('featuresTitle')}</h2>
-      <ol>${funciones.map((k, i) => `
-        <li data-reveal style="--d:${((i % 3) * 0.1).toFixed(1)}s"><span>0${i + 1}</span><b>${t(k)}</b><p>${t(`${k}Text`)}</p></li>`).join('')}
-      </ol>
-    </section>
-
-    <section class="app__capturas" aria-labelledby="app-capturas">
-      <div class="app__capturas-cab" data-reveal>
-        <h2 id="app-capturas" class="sobre__h2">${t('shotsTitle')}</h2>
-        <span class="app__nota">${t('shotsNote')}</span>
-      </div>
-      <ol class="app__tira">${SHOTS.map((s, i) => `
-        <li data-reveal style="--d:${(i * 0.06).toFixed(2)}s">
-          <img src="/media/app/${s}.webp" width="432" height="960" loading="lazy" decoding="async" alt="${t('shotAlt')} ${t(`s${i + 1}`)}">
-          <span><b>0${i + 1}</b> ${t(`s${i + 1}`)}</span>
-        </li>`).join('')}
-      </ol>
-    </section>
-  </article>`;
 }
 
 export const homeReel = HomeReel;

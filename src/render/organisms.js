@@ -3,14 +3,14 @@
 import { esc, Pill, LangToggle, Logo, Tape, LightSwitch, ToneToggle } from './atoms.js';
 import { NavGroup, SoundToggle, Signature } from './molecules.js';
 
-// Páginas con interruptor oscuro / claro: Sobre mí, Contacto, Trabajos, App y cada proyecto
-export const TONE_PAGES = ['sobre', 'contacto', 'trabajos', 'app'];
+// Páginas con interruptor oscuro / claro: Sobre mí, Contacto, Trabajos y cada proyecto
+export const TONE_PAGES = ['sobre', 'contacto', 'trabajos'];
 export const hasTone = (ctx) => TONE_PAGES.includes(ctx.page.id) || ctx.page.template === 'proyecto';
 
 const isOn = (ctx, id) => ctx.page.id === id || (id === 'trabajos' && ctx.page.template === 'proyecto');
 
 const links = (ctx) => ({
-  main: [['home', 'nav.home'], ['trabajos', 'nav.works'], ['app', 'nav.app']],
+  main: [['home', 'nav.home'], ['trabajos', 'nav.works']],
   second: [['sobre', 'nav.about'], ['contacto', 'nav.contact']],
 });
 
@@ -21,7 +21,7 @@ const langToggle = (ctx) => LangToggle({ lang: ctx.lang, hrefs: ctx.hrefs, label
  *  Trabajos y proyectos a color (en claro, las letras pasan a grafito: ver ui.js). */
 function headerLogo(ctx) {
   const home = ctx.page.id === 'home';
-  const mono = home || ['sobre', 'contacto', 'app'].includes(ctx.page.id);
+  const mono = home || ['sobre', 'contacto'].includes(ctx.page.id);
   return Logo({
     href: ctx.url('home'),
     label: `Wil B · ${ctx.t('nav.home')}`,

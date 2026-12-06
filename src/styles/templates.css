@@ -13,15 +13,15 @@
   .proyecto__cuadro video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .proyecto__aprendi { display: flex; flex-direction: column; gap: 14px; padding-top: 40px; border-top: 1.5px solid var(--tono-line); }
   .proyecto__aprendi h2 {
-    margin: 0; font-family: var(--font-display); font-weight: 800; font-stretch: 72%; text-transform: uppercase;
-    font-size: var(--text-titulo); line-height: var(--text-titulo--line-height); letter-spacing: -.02em;
+    margin: 0; font-family: var(--font-display); font-weight: 400; text-transform: uppercase;
+    font-size: var(--text-titulo); line-height: var(--text-titulo--line-height); letter-spacing: 0;
   }
   .proyecto__rakun { margin: 0; display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: var(--text-meta); text-transform: uppercase; }
   .proyecto__nav { display: flex; justify-content: space-between; gap: 24px; padding-top: 40px; border-top: 1.5px solid var(--tono-line); }
   .proyecto__nav a { display: flex; flex-direction: column; gap: 8px; text-decoration: none; max-width: 45%; }
   .proyecto__nav a[rel='next'] { text-align: right; margin-left: auto; }
   .proyecto__nav span { font-family: var(--font-mono); font-size: var(--text-meta-sm); text-transform: uppercase; opacity: .7; }
-  .proyecto__nav b { font-family: var(--font-display); font-weight: 800; font-stretch: 72%; text-transform: uppercase; font-size: clamp(1.6rem, 3vw, 3rem); line-height: .9; }
+  .proyecto__nav b { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: clamp(1.6rem, 3vw, 3rem); line-height: .9; }
 
   @media (max-width: 900px) {
     .proyecto { gap: 48px; }
@@ -89,7 +89,7 @@
   .sobre__oficios { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-gutter); }
   .sobre__oficios li { display: flex; flex-direction: column; gap: 12px; padding-top: 18px; border-top: 1.5px solid var(--tono-line); }
   .sobre__oficios span { font-family: var(--font-mono); font-size: var(--text-meta); color: var(--tono-muted); }
-  .sobre__oficios b { font-family: var(--font-display); font-weight: 800; font-stretch: 72%; text-transform: uppercase; font-size: var(--text-titulo); line-height: var(--text-titulo--line-height); letter-spacing: -.02em; }
+  .sobre__oficios b { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: var(--text-titulo); line-height: var(--text-titulo--line-height); letter-spacing: 0; }
   .sobre__oficios p { margin: 0; max-width: 40ch; line-height: 1.5; color: var(--tono-muted); }
   .sobre__oficios li:nth-child(1) { border-top-color: var(--color-azul); }
   .sobre__oficios li:nth-child(2) { border-top-color: var(--color-naranja); }
@@ -120,7 +120,7 @@
   .contacto__punto { width: 10px; height: 10px; border-radius: 50%; background: var(--color-rojo); animation: rec 1.4s steps(1) infinite; }
   @keyframes rec { 50% { opacity: .2; } }
   .contacto__bloque { display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1.5px solid var(--tono-line); }
-  .contacto__mail { font-family: var(--font-display); font-weight: 800; font-stretch: 72%; text-transform: uppercase; font-size: clamp(1.6rem, 2.6vw, 2.6rem); line-height: .9; text-decoration: none; overflow-wrap: anywhere; }
+  .contacto__mail { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: clamp(1.6rem, 2.6vw, 2.6rem); line-height: .9; text-decoration: none; overflow-wrap: anywhere; }
   .contacto__redes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
   .contacto__redes a { display: flex; justify-content: space-between; padding: 10px 0; text-decoration: none; font-family: var(--font-mono); font-size: var(--text-meta); text-transform: uppercase; border-bottom: 1px solid var(--tono-line); }
   @media (prefers-reduced-motion: reduce) { .contacto__punto { animation: none; } }
@@ -136,55 +136,3 @@
   @media (max-width: 560px) { .contacto__fila { grid-template-columns: 1fr; gap: 28px; } }
 }
 
-/* PLANTILLAS: App (RAKÜN Studio, Momento 3): propósito, ficha, descarga de la APK, funciones y capturas. */
-@layer components {
-  .app { display: flex; flex-direction: column; gap: 96px; padding-top: 24px; }
-  .app__intro { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--spacing-gutter); align-items: start; }
-  .app__texto { grid-column: 1 / 8; display: flex; flex-direction: column; gap: 18px; }
-  .app__texto p { margin: 0; max-width: 60ch; font-size: 17px; line-height: 1.55; color: var(--tono-muted); }
-  .app__texto .app__lead {
-    max-width: none; color: var(--tono-fg); font-family: var(--font-editorial); font-weight: 300;
-    font-size: var(--text-cita); line-height: var(--text-cita--line-height); text-wrap: balance;
-  }
-  .app__descarga { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding-top: 14px; }
-  .app__apk { gap: 10px; background: var(--color-naranja); color: var(--color-noche); }
-  .app__apk:hover { background: var(--color-amarillo); }
-  .app__nota { margin: 0; font-family: var(--font-mono); font-size: var(--text-meta-sm); color: var(--tono-muted); }
-  .app__texto .app__nota { font-size: var(--text-meta-sm); line-height: 1.4; }
-  .app__datos { grid-column: 9 / 13; display: flex; flex-direction: column; gap: 14px; }
-
-  .app__funciones { display: flex; flex-direction: column; gap: 28px; }
-  .app__funciones ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px var(--spacing-gutter); }
-  .app__funciones li { display: flex; flex-direction: column; gap: 10px; padding-top: 18px; border-top: 1.5px solid var(--tono-line); }
-  .app__funciones li:nth-child(4n + 1) { border-top-color: var(--color-azul); }
-  .app__funciones li:nth-child(4n + 2) { border-top-color: var(--color-rojo); }
-  .app__funciones li:nth-child(4n + 3) { border-top-color: var(--color-naranja); }
-  .app__funciones li:nth-child(4n + 4) { border-top-color: var(--color-amarillo); }
-  .app__funciones span { font-family: var(--font-mono); font-size: var(--text-meta); color: var(--tono-muted); }
-  .app__funciones b { font-family: var(--font-display); font-weight: 800; font-stretch: 72%; text-transform: uppercase; font-size: clamp(1.8rem, 2.8vw, 3rem); line-height: .9; letter-spacing: -.02em; }
-  .app__funciones p { margin: 0; max-width: 40ch; line-height: 1.5; color: var(--tono-muted); }
-
-  /* Capturas: una tira de teléfonos que se desliza de lado, en el orden del flujo */
-  .app__capturas { display: flex; flex-direction: column; gap: 28px; }
-  .app__capturas-cab { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
-  .app__tira {
-    list-style: none; margin: 0 calc(-1 * var(--spacing-gutter)); padding: 8px var(--spacing-gutter) 20px;
-    display: grid; grid-auto-flow: column; grid-auto-columns: clamp(180px, 19vw, 260px); gap: 20px;
-    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin;
-  }
-  .app__tira li { scroll-snap-align: start; display: flex; flex-direction: column; gap: 12px; }
-  .app__tira img {
-    display: block; width: 100%; height: auto; aspect-ratio: 432 / 960;
-    border-radius: 22px; border: 6px solid var(--color-grafito); background: var(--color-noche);
-    box-shadow: 0 0 0 1.5px var(--tono-line);
-  }
-  .app__tira span { font-family: var(--font-mono); font-size: var(--text-meta-sm); text-transform: uppercase; }
-  .app__tira b { color: var(--tono-muted); font-weight: 400; margin-right: 6px; }
-
-  @media (max-width: 900px) {
-    .app { gap: 64px; }
-    .app__texto, .app__datos { grid-column: 1 / -1; }
-    .app__funciones ol { grid-template-columns: 1fr; gap: 32px; }
-    .app__tira { grid-auto-columns: 62vw; }
-  }
-}
