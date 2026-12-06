@@ -63,3 +63,28 @@ if (onHome && !saved) {
     if (alt) location.replace(alt.getAttribute('href'));
   }
 }
+
+// Contacto: validación simple en el navegador (el envío real lo hace Netlify Forms)
+const form = document.querySelector('[data-contact-form]');
+if (form) {
+  form.addEventListener('submit', (e) => {
+    const aviso = form.querySelector('.contacto__aviso');
+    const ok = form.elements['c-nombre'].value.trim() && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(form.elements['c-correo'].value);
+    aviso.textContent = ok ? form.dataset.ok : form.dataset.err;
+    aviso.className = `contacto__aviso ${ok ? 'is-ok' : 'is-err'}`;
+    if (!ok || location.hostname === 'localhost') e.preventDefault();
+  });
+
+  // WhatsApp: abre el chat con un mensaje armado con lo que la persona escribió en el formulario
+  const wa = form.querySelector('[data-whatsapp]');
+  wa?.addEventListener('click', () => {
+    const v = (id) => form.elements[id].value.trim();
+    const d = wa.dataset;
+    const lines = [
+      v('c-nombre') ? `${d.waHello} ${v('c-nombre')}.` : d.waHello.replace(/,?\s*\S+$/, '.'),
+      v('c-tipo') && `${d.waProject}: ${v('c-tipo')}`,
+      v('c-mensaje') && `${d.waMessage}: ${v('c-mensaje')}`,
+    ].filter(Boolean);
+    window.open(`https://wa.me/${d.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
+  });
+}

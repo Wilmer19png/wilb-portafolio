@@ -31,3 +31,74 @@
     .proyecto__reels > * { scroll-snap-align: start; }
   }
 }
+
+/* PLANTILLAS: Sobre mí y Contacto (maqueta con lorem ipsum; los textos reales los escribe Wilmer). */
+@layer components {
+  /* ---- Sobre mí ---- */
+  .sobre { display: flex; flex-direction: column; gap: 96px; padding-top: 24px; }
+  .sobre__intro { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--spacing-gutter); align-items: start; }
+  .sobre__retrato { grid-column: 1 / 5; margin: 0; display: flex; flex-direction: column; }
+  .sobre__foto {
+    position: relative; overflow: hidden; display: block; aspect-ratio: 4 / 5;
+    border-radius: 0 var(--radius-marco) var(--radius-marco) var(--radius-marco);
+    background: radial-gradient(110% 80% at 35% 25%, #6d5a43, #2a2118 55%, var(--color-noche));
+  }
+  .sobre__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .sobre__texto { grid-column: 5 / 10; display: flex; flex-direction: column; gap: 18px; }
+  .sobre__texto p { margin: 0; max-width: 58ch; font-size: 17px; line-height: 1.55; color: var(--tono-muted); }
+  .sobre__texto .sobre__lead {
+    max-width: none; color: var(--tono-fg); font-family: var(--font-editorial); font-weight: 300;
+    font-size: var(--text-cita); line-height: var(--text-cita--line-height); text-wrap: balance;
+  }
+  .sobre__datos { grid-column: 10 / 13; padding-top: 18px; border-top: 1.5px solid var(--tono-line); }
+
+  .sobre__h2, .contacto__k { margin: 0; font-family: var(--font-mono); font-size: var(--text-meta-sm); text-transform: uppercase; letter-spacing: .08em; color: var(--tono-muted); }
+  .sobre__hago { display: flex; flex-direction: column; gap: 28px; }
+  .sobre__oficios { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-gutter); }
+  .sobre__oficios li { display: flex; flex-direction: column; gap: 12px; padding-top: 18px; border-top: 1.5px solid var(--tono-line); }
+  .sobre__oficios span { font-family: var(--font-mono); font-size: var(--text-meta); color: var(--tono-muted); }
+  .sobre__oficios b { font-family: var(--font-display); font-weight: 800; font-stretch: 72%; text-transform: uppercase; font-size: var(--text-titulo); line-height: var(--text-titulo--line-height); letter-spacing: -.02em; }
+  .sobre__oficios p { margin: 0; max-width: 40ch; line-height: 1.5; color: var(--tono-muted); }
+  .sobre__oficios li:nth-child(1) { border-top-color: var(--color-azul); }
+  .sobre__oficios li:nth-child(2) { border-top-color: var(--color-naranja); }
+  .sobre__oficios li:nth-child(3) { border-top-color: var(--color-amarillo); }
+
+  .sobre__cierre { display: flex; flex-direction: column; align-items: flex-start; gap: 32px; padding-top: 48px; border-top: 1.5px solid var(--tono-line); }
+  .sobre__cita { margin: 0; max-width: 22ch; font-family: var(--font-editorial); font-weight: 300; font-size: var(--text-cita); line-height: var(--text-cita--line-height); }
+
+  /* ---- Contacto ---- */
+  .contacto { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--spacing-gutter); align-items: start; padding-top: 24px; }
+  .contacto__form { grid-column: 1 / 8; display: flex; flex-direction: column; gap: 28px; }
+  .contacto__lead { margin: 0 0 8px; max-width: 46ch; font-family: var(--font-editorial); font-weight: 300; font-size: clamp(1.4rem, 2.2vw, 2.1rem); line-height: 1.15; }
+  .contacto__fila { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-gutter); }
+  .contacto__enviar { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; padding-top: 8px; }
+  .contacto__whatsapp {
+    display: inline-flex; align-items: center; gap: 8px; height: 52px; padding: 0 22px; cursor: pointer;
+    background: transparent; color: var(--tono-fg); border: 1.5px solid currentColor; border-radius: var(--radius-pill);
+    font-family: var(--font-mono); font-size: var(--text-meta); text-transform: uppercase;
+    transition: background-color .2s, color .2s, border-color .2s;
+  }
+  .contacto__whatsapp:hover { background: var(--color-naranja); border-color: var(--color-naranja); color: var(--color-noche); }
+  .contacto__aviso { margin: 0; font-family: var(--font-mono); font-size: var(--text-meta-sm); }
+  .contacto__aviso.is-ok { color: var(--tono-hover); }
+  .contacto__aviso.is-err { color: var(--tono-todo); }
+  .contacto__info { grid-column: 9 / 13; display: flex; flex-direction: column; gap: 28px; }
+  .contacto__info > .tape { margin-bottom: -14px; }
+  .contacto__rec { margin: 0; display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: var(--text-meta); text-transform: uppercase; }
+  .contacto__punto { width: 10px; height: 10px; border-radius: 50%; background: var(--color-rojo); animation: rec 1.4s steps(1) infinite; }
+  @keyframes rec { 50% { opacity: .2; } }
+  .contacto__bloque { display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1.5px solid var(--tono-line); }
+  .contacto__mail { font-family: var(--font-display); font-weight: 800; font-stretch: 72%; text-transform: uppercase; font-size: clamp(1.6rem, 2.6vw, 2.6rem); line-height: .9; text-decoration: none; overflow-wrap: anywhere; }
+  .contacto__redes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .contacto__redes a { display: flex; justify-content: space-between; padding: 10px 0; text-decoration: none; font-family: var(--font-mono); font-size: var(--text-meta); text-transform: uppercase; border-bottom: 1px solid var(--tono-line); }
+  @media (prefers-reduced-motion: reduce) { .contacto__punto { animation: none; } }
+
+  @media (max-width: 900px) {
+    .sobre { gap: 64px; }
+    .sobre__retrato, .sobre__texto, .sobre__datos, .contacto__form, .contacto__info { grid-column: 1 / -1; }
+    .sobre__retrato { max-width: 420px; }
+    .sobre__oficios { grid-template-columns: 1fr; gap: 32px; }
+    .contacto { gap: 64px; }
+  }
+  @media (max-width: 560px) { .contacto__fila { grid-template-columns: 1fr; gap: 28px; } }
+}

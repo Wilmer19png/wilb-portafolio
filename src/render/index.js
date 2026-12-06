@@ -2,9 +2,10 @@
 // { page, lang, t(clave), url(id), alt, hrefs: { es, en } } y devuelve HTML.
 // Las plantillas los llaman con <!--@nombre--> (plugins/i18n-pages.js).
 import { projects, bySlug, loc } from '../data/projects.js';
-import { esc, Tape, Grain, RakunEye } from './atoms.js';
-import { ChapterTitle, Credits, YouTubeLite } from './molecules.js';
+import { esc, Tape, Grain, RakunEye, ButtonPrimary } from './atoms.js';
+import { ChapterTitle, Credits, YouTubeLite, FieldLabel } from './molecules.js';
 import { mediaFor } from '../data/media.js';
+import { WHATSAPP } from '../data/contact.js';
 import { Header, Footer, hasTone, HomeReel, WorksOverview, AllWorksPill, LogoIdent } from './organisms.js';
 export * from './system.js';
 
@@ -36,6 +37,90 @@ export function title(ctx) {
   const k = KEYS[ctx.page.id];
   if (ctx.page.id === 'home') return ChapterTitle({ left: ctx.t('home.first'), right: ctx.t('home.last'), label: `${ctx.t('home.first')} ${ctx.t('home.last')}` });
   return ChapterTitle({ left: ctx.t(`${k}.left`), right: ctx.t(`${k}.right`) });
+}
+
+// Sobre mí: retrato con grano, frase editorial, texto, datos en mono,
+// lo que hago en tres columnas y una cita que lleva a Contacto.
+export function about(ctx) {
+  const t = (k) => esc(ctx.t(`about.${k}`));
+  const oficios = ['do1', 'do2', 'do3'];
+  return `<article class="sobre">
+    <div class="sobre__intro">
+      <figure class="sobre__retrato" data-reveal>
+        ${Tape({ variant: 'marca' })}
+        <span class="sobre__foto"><img src="/media/sobre/retrato-800.webp" srcset="/media/sobre/retrato-800.webp 800w, /media/sobre/retrato-1400.webp 1400w" sizes="(max-width: 760px) 92vw, 34vw" width="800" height="1067" alt="${t('portrait')}" decoding="async">${Grain()}</span>
+      </figure>
+      <div class="sobre__texto">
+        <p class="sobre__lead" data-reveal style="--d:.1s">${t('lead')}</p>
+        <p data-reveal style="--d:.18s">${t('body1')}</p>
+        <p data-reveal style="--d:.24s">${t('body2')}</p>
+      </div>
+      <aside class="sobre__datos" data-reveal style="--d:.3s" aria-label="${t('facts')}">
+        ${Credits({ items: [
+          [ctx.t('about.origin'), ctx.t('about.originV')],
+          [ctx.t('about.base'), ctx.t('about.baseV')],
+          [ctx.t('about.craft'), ctx.t('about.craftV')],
+          [ctx.t('about.studies'), ctx.t('about.studiesV')],
+        ] })}
+      </aside>
+    </div>
+
+    <section class="sobre__hago" aria-labelledby="sobre-hago">
+      <h2 id="sobre-hago" class="sobre__h2" data-reveal>${t('doTitle')}</h2>
+      <ol class="sobre__oficios">${oficios.map((k, i) => `
+        <li data-reveal style="--d:${(i * 0.1).toFixed(1)}s"><span>0${i + 1}</span><b>${t(k)}</b><p>${t(`${k}Text`)}</p></li>`).join('')}
+      </ol>
+    </section>
+
+    <section class="sobre__cierre" data-reveal>
+      <p class="sobre__cita">“${t('quote')}”</p>
+      ${ButtonPrimary({ label: ctx.t('about.cta'), href: ctx.url('contacto') })}
+    </section>
+  </article>`;
+}
+
+// Contacto: formulario a la izquierda; correo, redes y datos a la derecha.
+// El idioma viaja como campo oculto para saber en qué idioma responder (brief §10b).
+export function contact(ctx) {
+  const t = (k) => esc(ctx.t(`contact.${k}`));
+  const redes = [['Instagram', 'https://www.instagram.com/wil_sin.titulo/', '@wil_sin.titulo']];
+  return `<div class="contacto">
+    <form class="contacto__form" name="contacto" method="POST" data-netlify="true" data-contact-form
+      data-ok="${t('ok')}" data-err="${t('err')}" novalidate>
+      <p class="contacto__lead" data-reveal>${t('lead')}</p>
+      <input type="hidden" name="form-name" value="contacto">
+      <input type="hidden" name="idioma" value="${ctx.lang}">
+      <div class="contacto__fila" data-reveal style="--d:.1s">
+        ${FieldLabel({ id: 'c-nombre', label: ctx.t('contact.name'), autocomplete: 'name', required: true })}
+        ${FieldLabel({ id: 'c-correo', label: ctx.t('contact.email'), type: 'email', autocomplete: 'email', required: true })}
+      </div>
+      <div data-reveal style="--d:.16s">${FieldLabel({ id: 'c-tipo', label: ctx.t('contact.subject') })}</div>
+      <div data-reveal style="--d:.22s">${FieldLabel({ id: 'c-mensaje', label: ctx.t('contact.message'), multiline: true })}</div>
+      <div class="contacto__enviar" data-reveal style="--d:.28s">
+        ${ButtonPrimary({ label: ctx.t('contact.send'), type: 'submit' })}
+        <button class="contacto__whatsapp" type="button" data-whatsapp="${WHATSAPP}"
+          data-wa-hello="${t('waHello')}" data-wa-project="${t('waProject')}" data-wa-message="${t('waMessage')}">${t('whatsapp')} <span aria-hidden="true">↗</span></button>
+        <p class="contacto__aviso" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+
+    <aside class="contacto__info" data-reveal style="--d:.2s">
+      ${Tape({ variant: 'marca' })}
+      <p class="contacto__rec"><span class="contacto__punto" aria-hidden="true"></span>${t('rec')}</p>
+      <div class="contacto__bloque">
+        <span class="contacto__k">${t('email')}</span>
+        <a class="contacto__mail" href="mailto:${t('mail')}">${t('mail')}</a>
+      </div>
+      <div class="contacto__bloque">
+        <span class="contacto__k">${t('social')}</span>
+        <ul class="contacto__redes">${redes.map(([r, href, user]) => `<li><a href="${href}" target="_blank" rel="me noopener">${r} · ${user} <span aria-hidden="true">↗</span></a></li>`).join('')}</ul>
+      </div>
+      ${Credits({ items: [
+        [ctx.t('contact.where'), ctx.t('contact.whereV')],
+        [ctx.t('contact.availability'), ctx.t('contact.availabilityV')],
+      ] })}
+    </aside>
+  </div>`;
 }
 
 export const homeReel = HomeReel;
