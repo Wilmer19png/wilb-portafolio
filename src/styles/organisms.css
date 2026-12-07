@@ -61,7 +61,8 @@
   .homereel__capa img, .homereel__capa video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .homereel__capa video { opacity: 0; transition: opacity .6s linear; }
   .homereel__capa video.is-ready { opacity: 1; }
-  .homereel__capas .grain { z-index: 4; }
+  /* Ruido de película sobre los videos del reel: más presente que en el resto del sitio */
+  .homereel__capas .grain { z-index: 4; opacity: .6; }
   .homereel__sombra {
     position: absolute; inset: 0; z-index: 4;
     background: linear-gradient(to bottom, rgb(8 8 8 / .45), rgb(8 8 8 / 0) 30%, rgb(8 8 8 / 0) 70%, rgb(8 8 8 / .5)), rgb(8 8 8 / .38);
@@ -175,14 +176,21 @@
 
   @media (max-width: 900px) {
     /* Inicio en celular: nombre arriba, Play al centro de la pantalla, reel y pie abajo */
-    .homereel { height: 100svh; min-height: 620px; }
-    .homereel__contenido { padding-top: 84px; gap: 24px; }
-    .homereel__medio { flex-direction: column; align-items: stretch; justify-content: space-between; gap: 24px; }
+    /* La pantalla del Inicio no se desplaza: mide justo lo visible (dvh sigue a la barra del navegador) */
+    body.pagina-home { min-height: 0; height: 100svh; height: 100dvh; overflow: hidden; overscroll-behavior: none; }
+    .homereel { height: 100svh; height: 100dvh; min-height: 0; }
+    .homereel__contenido { padding-top: 84px; padding-bottom: 18px; gap: 16px; }
+    /* En celular el Inicio queda limpio: nombre, Play, reel y pie (sin el bloque «Director») */
+    .homereel__bio { display: none; }
+    /* La barra del reel baja: queda justo encima del pie, con el título y BLUR · FOCUS · LIT encima */
+    .homereel__barra { order: 2; }
+    .homereel__fases { order: 1; }
+    .homereel__medio { flex-direction: column; align-items: stretch; gap: 16px; }
     .homereel__bio { flex: none; flex-direction: column; gap: 10px; }
     .homereel__bio div { max-width: 34ch; gap: 10px; }
     .homereel__bio p { font-size: var(--text-meta-sm); }
-    .homereel__play { width: 220px; height: 70px; align-self: center; }
-    .homereel__control { flex: none; margin-left: 0; width: 100%; max-width: none; }
+    .homereel__play { width: 220px; height: 70px; align-self: center; margin-block: auto; }
+    .homereel__control { flex: none; margin-left: 0; width: 100%; max-width: none; gap: 10px; }
     .homereel__progreso { height: 22px; }
     .homereel__flecha { width: 44px; height: 44px; }
     .homereel__barra { gap: 12px; }
