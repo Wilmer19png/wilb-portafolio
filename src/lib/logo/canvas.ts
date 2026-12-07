@@ -29,7 +29,7 @@ function shapes(ctx: CanvasRenderingContext2D, l: Layer, mono?: string, ink?: st
 let off: HTMLCanvasElement | null = null;
 // t = tiempo de la coreografía (frames a 30 fps, sin tempo)
 // mono: un solo color para todo (ej. '#fff'); las estelas quedan más tenues para que se lea el movimiento
-export function draw(canvas: HTMLCanvasElement, t: number, pass: 'completo' | 'logo' | 'estelas' = 'completo', mono?: string, ink?: string) {
+export function draw(canvas: HTMLCanvasElement, t: number, pass: 'completo' | 'logo' | 'estelas' = 'completo', mono?: string, ink?: string, align: 'center' | 'left' = 'center') {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const w = canvas.clientWidth, h = canvas.clientHeight;
   if (!w || !h) return;
@@ -38,7 +38,7 @@ export function draw(canvas: HTMLCanvasElement, t: number, pass: 'completo' | 'l
   const ctx = canvas.getContext('2d')!;
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H);
   const frame = t * SETTINGS.tempo; // fps 30
-  const cam = mul([dpr, 0, 0, dpr, 0, 0], parse(cameraAt(frame, 30, w, h)));
+  const cam = mul([dpr, 0, 0, dpr, 0, 0], parse(cameraAt(frame, 30, w, h, align)));
   for (const l of layersAt(frame, 30, { pass, exit: false })) {
     const m = l.transform ? mul(cam, parse(l.transform)) : cam;
     let c = ctx;

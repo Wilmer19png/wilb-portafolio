@@ -447,7 +447,7 @@ function wordLayers(t: number): Layer[] {
 const maxOpenWidth = () => Math.max(...SEQ.palabras.map((wd) => wordGeom(wd.texto).width));
 
 // Cámara: se aleja suavemente durante la secuencia para que quepan las palabras y sigue el centro
-export function cameraAt(frame: number, fps: number, width: number, height: number) {
+export function cameraAt(frame: number, fps: number, width: number, height: number, align: 'center' | 'left' = 'center') {
   const t = (frame * 30) / fps / SETTINGS.tempo;
   const introS = Math.min((width * 0.72) / LOGO_W, (height * 0.8) / LOGO_H);
   const seqS = Math.min(introS, (width * 0.88) / (LOGO_W + maxOpenWidth()));
@@ -456,7 +456,7 @@ export function cameraAt(frame: number, fps: number, width: number, height: numb
   const s = lerp(introS, seqS, zOut * (1 - zIn));
   const opens = SEQ.palabras.reduce((a, wd) => a + wordGeom(wd.texto).width * wordOpen(wd, t), 0);
   const contentW = LOGO_W + opens;
-  const x = width / 2 - (contentW * s) / 2;
+  const x = align === 'left' ? 0 : width / 2 - (contentW * s) / 2;
   const y = (height - LOGO_H * s) / 2;
   return `translate(${f(x)} ${f(y)}) scale(${s.toFixed(5)})`;
 }

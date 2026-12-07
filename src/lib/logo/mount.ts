@@ -30,6 +30,8 @@ export interface LogoController {
 }
 
 const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Celular: el logo del encabezado se arma desde el principio pero no abre las palabras BLUR / FOCUS / LIT
+const movil = () => matchMedia('(max-width: 900px)').matches;
 
 export function mountLogo(canvas: HTMLCanvasElement): LogoController {
   const loop = canvas.dataset.mode === 'loop';
@@ -45,7 +47,13 @@ export function mountLogo(canvas: HTMLCanvasElement): LogoController {
   const listeners: LogoTick[] = [];
   let overlay: ((canvas: HTMLCanvasElement) => void) | null = null;
 
-  const paint = () => { draw(canvas, t, 'completo', color, ink); overlay?.(canvas); };
+  const enHeader = !!canvas.closest('.header');
+  // El reloj del logo sigue corriendo (el reel del Inicio se sincroniza con él); en celular solo cambia lo que se dibuja
+  const paint = () => {
+    const corto = enHeader && movil();
+    draw(canvas, corto ? Math.min(t, LOOP_FROM) : t, 'completo', color, ink, corto ? 'left' : 'center');
+    overlay?.(canvas);
+  };
   const emit = () => listeners.forEach((fn) => fn(t, cycle, holdFrom > 0));
   const nextCycle = (now: number) => { intro = false; holdFrom = 0; start = now; cycle += 1; t = LOOP_FROM; };
 

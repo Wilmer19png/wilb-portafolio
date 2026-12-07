@@ -6,7 +6,6 @@
   .header__fila { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding: 10px var(--spacing-gutter); }
   .header__lado--der { justify-content: flex-end; }
   .header__menu { display: none; }
-  .header__marca { display: none; }
 
   /* MenuMobile */
   .menumobile {
@@ -45,9 +44,8 @@
     .header__fila { grid-template-columns: 1fr auto; }
     .header__lado { display: none; }
     .header__menu { display: inline-flex; height: 46px; padding: 0 20px; }
-    /* En celular el logo animado se oculta (sigue marcando el ritmo del reel) y queda «WIL B» alineado con los titulares */
-    .header .logo { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
-    .header__marca { display: block; font-family: var(--font-display); font-size: 30px; line-height: 1; text-transform: uppercase; text-decoration: none; color: inherit; }
+    /* En celular el logo se arma y queda cerrado, pegado a la izquierda como los titulares (ver src/lib/logo/mount.ts) */
+    .header .logo { width: min(200px, 50vw); height: 40px; }
   }
 }
 
