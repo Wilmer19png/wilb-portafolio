@@ -40,6 +40,7 @@ export function Header(ctx) {
     <div class="header__fila">
       ${NavGroup({ label: ctx.t('nav.main'), items: items(main), className: 'header__lado' })}
       ${headerLogo(ctx)}
+      <a class="header__marca" href="${ctx.url('home')}" aria-label="Wil B · ${esc(ctx.t('nav.home'))}">Wil B</a>
       ${NavGroup({ label: ctx.t('nav.secondary'), items: items(second), className: 'header__lado header__lado--der', extra: `${tono ? toneToggle(ctx) : ''}${langToggle(ctx)}` })}
       <button class="pill header__menu" type="button" data-menu-open aria-controls="menu-movil" aria-expanded="false">${esc(ctx.t('nav.menu'))}<span class="pill__icono" aria-hidden="true"></span></button>
     </div>
