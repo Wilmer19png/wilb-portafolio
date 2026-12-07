@@ -27,6 +27,8 @@ if (reel) {
   // Resto de páginas: textos, logo y fondo granulado
   import('./lib/paint.js').then((m) => m.initPaint(document.body, m.PRESETS.pages));
 }
+const historia = document.querySelector('[data-historia]');
+if (historia) import('./lib/historia.js').then((m) => m.initHistoria(historia));
 const works = document.querySelector('[data-works]');
 if (works) {
   import('./lib/works.js').then((m) => {
@@ -69,7 +71,7 @@ const form = document.querySelector('[data-contact-form]');
 if (form) {
   form.addEventListener('submit', (e) => {
     const aviso = form.querySelector('.contacto__aviso');
-    const ok = form.elements['c-nombre'].value.trim() && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(form.elements['c-correo'].value);
+    const ok = form.elements['c-nombre'].value.trim() && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(form.elements['c-correo'].value) && form.elements.autorizo.checked;
     aviso.textContent = ok ? form.dataset.ok : form.dataset.err;
     aviso.className = `contacto__aviso ${ok ? 'is-ok' : 'is-err'}`;
     if (!ok || location.hostname === 'localhost') e.preventDefault();

@@ -29,6 +29,10 @@
   /* Footer */
   .footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 28px var(--spacing-gutter) 36px; font-family: var(--font-mono); font-size: var(--text-meta); }
   .footer__izq { display: flex; align-items: center; gap: 16px; }
+  .footer__legal { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 16px; }
+  .footer__derechos { font-size: var(--text-meta-xs); text-transform: uppercase; color: var(--tono-muted); }
+  .footer__privacidad { font-size: var(--text-meta-xs); text-transform: uppercase; color: inherit; text-underline-offset: 3px; opacity: .8; }
+  .footer__privacidad:hover, .footer__privacidad:focus-visible { opacity: 1; color: var(--color-amarillo); }
 
   /* MenuMobile como en el prototipo: marca y «Cerrar» arriba, enlaces grandes al centro, idioma y tono abajo */
   .menumobile__marca { font-family: var(--font-display); font-size: 28px; line-height: 1; text-transform: uppercase; text-decoration: none; color: inherit; }

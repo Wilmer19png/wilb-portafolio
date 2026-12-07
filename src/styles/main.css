@@ -4,6 +4,7 @@
 @import './molecules.css';
 @import './organisms.css';
 @import './templates.css';
+@import './historia.css';
 
 /* Clases de color que se arman en JS (atoms.js, system.js): Tailwind no las ve solo */
 @source inline("bg-{hueso,noche,grafito,carbon,papel,humo,amarillo,naranja,azul,rojo}");

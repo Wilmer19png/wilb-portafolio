@@ -1,0 +1,277 @@
+/* HISTORIA: la página detrás de «Apaga la luz». Un clip por pantalla, a pantalla completa.
+   Cada escena repite la diagramación del Inicio (titular partido, bloque de texto, folio con barra y fases)
+   y la variación es dónde cae cada bloque: en las zonas oscuras del clip. Posiciones en % de la pantalla
+   para que sigan a las cortinas y siluetas del video (object-fit: cover, 16:9). */
+@layer components {
+  html:has(.historia) { scroll-snap-type: y mandatory; }
+  .pagina-historia main { padding: 0; display: block; }
+
+  .historia { --arriba: calc(64px + 2vh); --abajo: 6vh; color: var(--color-hueso); }
+
+  /* Barra fija: vuelve al portafolio. Con «difference» se lee sobre clips claros y oscuros */
+  .historia__barra {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center;
+    padding: 22px var(--spacing-gutter); mix-blend-mode: difference;
+    font-family: var(--font-mono); font-size: var(--text-meta); text-transform: uppercase;
+  }
+  .historia__barra a { text-decoration: none; color: var(--color-hueso); }
+  .historia__luz { display: inline-flex; align-items: center; gap: 10px; }
+  .historia__luz i { width: 9px; height: 9px; border-radius: 50%; background: var(--color-hueso); }
+
+  /* Escena: una pantalla */
+  .escena { position: relative; height: 100svh; min-height: 560px; overflow: hidden; scroll-snap-align: start; background: var(--color-noche); }
+  .escena__fondo { position: absolute; inset: 0; }
+  .escena__fondo video, .escena__fondo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .escena__velo { position: absolute; inset: 0; z-index: 1; background: linear-gradient(to bottom, rgb(8 8 8 / .5), transparent 28%, transparent 58%, rgb(8 8 8 / .7)); }
+  .escena > :not(.escena__fondo) { position: absolute; z-index: 2; text-shadow: 0 1px 14px rgb(0 0 0 / .3); }
+
+  .escena .chaptertitle { left: var(--spacing-gutter); right: var(--spacing-gutter); top: var(--arriba); }
+  .escena__bio { left: var(--spacing-gutter); bottom: var(--abajo); margin: 0; display: flex; gap: clamp(24px, 4vw, 56px); align-items: flex-start; }
+  .escena__bio b { font-family: var(--font-display); font-weight: 400; font-size: clamp(15px, 1.4vw, 20px); line-height: 1; text-transform: uppercase; white-space: nowrap; }
+  .escena__bio p { transition: opacity .35s, filter .35s; }
+  .escena__bio p.is-cambio { opacity: 0; filter: blur(6px); }
+  .escena__bio p { margin: 0; max-width: 290px; font-family: var(--font-mono); font-size: var(--text-meta); line-height: 1.4; text-transform: uppercase; }
+  .escena__control { right: var(--spacing-gutter); bottom: var(--abajo); width: min(340px, 30vw); display: flex; flex-direction: column; gap: 14px; }
+  .escena__progreso { position: relative; height: 8px; border-radius: var(--radius-pill); background: rgb(243 239 230 / .2); }
+  .escena__progreso span { position: absolute; inset: 0; border-radius: var(--radius-pill); background: linear-gradient(90deg, var(--color-azul), var(--color-rojo), var(--color-naranja), var(--color-amarillo)); }
+  .escena__fases { font-family: var(--font-mono); font-size: var(--text-meta-sm); letter-spacing: .08em; }
+  .escena__fases > span { opacity: .4; }
+  .escena__fases > span.is-on { opacity: 1; }
+  .escena__fases > [data-fase='blur'].is-on { color: #7f97ff; }
+  .escena__fases > [data-fase='focus'].is-on { color: var(--color-naranja); }
+  .escena__fases > [data-fase='lit'].is-on { color: var(--color-amarillo); }
+
+  /* Entrada: el retrato (fondo negro puro) pegado a la derecha, como una tarjeta que se abre desde una franja;
+     a su izquierda, el nombre en dos líneas, el texto y el folio (--texto: margen izquierdo) */
+  .escena--entrada { background: #000; }
+  .escena--entrada .escena__velo { background: none; }
+  /* La columna de la portada: antetítulo, nombre, nombre completo, texto, ficha y folio, de arriba abajo */
+  .portada__col {
+    left: var(--spacing-gutter); top: var(--arriba); bottom: 4vh; width: min(52vw, 760px);
+    display: flex; flex-direction: column; align-items: flex-start;
+  }
+  .portada__col > * { margin: 0; }
+  .portada__kicker, .portada__nombre { font-family: var(--font-mono); font-size: var(--text-meta); text-transform: uppercase; }
+  .portada__kicker { color: var(--color-amarillo); margin-bottom: 10px; }
+  .escena--entrada .chaptertitle { flex-direction: column; align-items: flex-start; gap: 0; font-size: clamp(3.4rem, 8.4vw, 9rem); }
+  .escena--entrada .chaptertitle > span + span { margin-top: .2em; }
+  .portada__nombre { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgb(243 239 230 / .25); letter-spacing: .06em; opacity: .8; }
+  .portada__col .escena__bio { margin-top: auto; }
+  .portada__col .escena__bio p { max-width: 380px; }
+  .portada__ficha { margin-top: 26px; display: grid; gap: 8px; font-family: var(--font-mono); font-size: var(--text-meta-sm); text-transform: uppercase; }
+  .portada__ficha div { display: grid; grid-template-columns: 70px 1fr; gap: 16px; }
+  .portada__ficha dt { opacity: .5; }
+  .portada__ficha dd { margin: 0; }
+  .portada__col .escena__control { margin-top: 30px; width: min(340px, 30vw); }
+  .portada__col .escena__baja { margin-top: 14px; text-align: left; }
+  .escena__portada { position: absolute; inset: 0; display: flex; justify-content: flex-end; }
+  .escena__fondo .escena__portada img { position: relative; inset: auto; width: auto; height: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+  /* el borde izquierdo de la foto se funde con el negro: la camiseta no termina en un corte recto */
+  .escena__fondo .escena__portada img { mask-image: linear-gradient(to right, transparent, #000 22%); }
+  .js .escena__portada[data-reveal] {
+    opacity: 1; transform: none; filter: none;
+    clip-path: inset(8% 18% 8% 70% round 28px); transition: clip-path 1.6s cubic-bezier(.7, 0, .2, 1) .15s;
+  }
+  .js .escena__portada[data-reveal].is-visible { clip-path: inset(0 0 0 0 round 0); }
+  @media (prefers-reduced-motion: reduce) { .js .escena__portada[data-reveal] { clip-path: none; transition: none; } }
+  .escena__baja { left: 0; right: 0; bottom: 4vh; margin: 0; text-align: center; font-family: var(--font-mono); font-size: var(--text-meta-sm); text-transform: uppercase; opacity: .6; }
+
+  /* cortinas: cada palabra del titular en una cortina; texto y folio abajo, dentro de ellas */
+  .escena--cortinas .chaptertitle > span { max-width: 20vw; }
+  .escena--cortinas .chaptertitle > span:last-child { text-align: right; }
+  .escena--cortinas .escena__bio { flex-direction: column; gap: 14px; width: 18vw; bottom: 9vh; }
+  .escena--cortinas .escena__control { width: 22vw; bottom: 9vh; }
+
+  /* invertida: texto y folio arriba en las cortinas; el titular cae al pie */
+  .escena--invertida .chaptertitle { top: auto; bottom: 5vh; }
+  .escena--invertida .escena__bio { flex-direction: column; gap: 14px; width: 20vw; top: var(--arriba); bottom: auto; }
+  .escena--invertida .escena__control { width: 22vw; top: var(--arriba); bottom: auto; }
+
+  /* franja: el texto baja por la franja oscura en diagonal; el folio, angosto, en el borde izquierdo */
+  .escena--franja .chaptertitle { top: auto; bottom: 5vh; }
+  .escena--franja .escena__bio { flex-direction: column; gap: 14px; left: 71.8%; width: 11.5vw; top: var(--arriba); bottom: auto; }
+  .escena--franja .escena__bio p { max-width: none; }
+  .escena--franja .escena__control { left: 1.7vw; right: auto; width: 11vw; top: var(--arriba); bottom: auto; }
+  .escena--franja .escena__velo { background: linear-gradient(to bottom, rgb(8 8 8 / .3), transparent 30%, transparent 55%, rgb(8 8 8 / .75)); }
+
+  /* secuencia: varios planos en la misma pantalla, apilados; el activo se ve y los demás esperan.
+     Se funden al terminar el clip o al bajar (src/lib/historia.js) */
+  .escena.escena--secuencia > .escena {
+    inset: 0; height: auto; min-height: 0; scroll-snap-align: none;
+    opacity: 0; visibility: hidden; transition: opacity .9s ease, visibility 0s .9s;
+  }
+  .escena.escena--secuencia > .escena.is-activo { opacity: 1; visibility: visible; transition: opacity .9s ease; }
+
+  /* viaje: los cuatro planos en una sola página, como un pliego de revista.
+     Grilla de planos a la izquierda (Fig. 01–03) y una columna de texto con filete: el titular, las notas
+     numeradas que remiten a cada plano, el último plano con el Play del corto (Fig. 04) y el folio. */
+  .escena--viaje {
+    display: grid; grid-template-columns: 1fr 1fr minmax(300px, .9fr); grid-template-rows: 1.7fr 1fr;
+    grid-template-areas: 'a a texto' 'b c texto'; gap: 10px;
+    padding: var(--arriba) var(--spacing-gutter) var(--spacing-gutter);
+  }
+  .escena.escena--viaje > * { position: relative; z-index: auto; text-shadow: none; }
+  .viaje__fig { position: relative; margin: 0; min-height: 0; overflow: hidden; background: var(--color-grafito); }
+  .viaje__fig video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .viaje__fig figcaption {
+    position: absolute; left: 12px; top: 10px; font-family: var(--font-mono); font-size: var(--text-meta-sm);
+    text-transform: uppercase; padding: 3px 9px; border-radius: var(--radius-pill); background: rgb(14 14 14 / .6);
+  }
+  .viaje__fig--1 { grid-area: a; }
+  .viaje__fig--2 { grid-area: b; }
+  .viaje__fig--3 { grid-area: c; }
+  .viaje__grande {
+    position: absolute; left: 14px; bottom: -.06em; font-family: var(--font-display); font-size: clamp(5rem, 11vw, 12rem);
+    line-height: .8; text-transform: uppercase; color: var(--color-amarillo); text-shadow: 0 2px 30px rgb(0 0 0 / .5);
+  }
+  .viaje__texto {
+    grid-area: texto; display: flex; flex-direction: column; gap: 14px; min-height: 0;
+    padding-left: 18px; border-left: 1px solid rgb(243 239 230 / .22);
+  }
+  .viaje__cabeza { display: flex; flex-direction: column; gap: 8px; padding-bottom: 14px; border-bottom: 1px solid rgb(243 239 230 / .22); }
+  .viaje__cabeza b { font-family: var(--font-display); font-weight: 400; font-size: clamp(15px, 1.4vw, 20px); text-transform: uppercase; }
+  .viaje__cabeza span { font-family: var(--font-display); font-size: clamp(3rem, 6.4vw, 6.6rem); line-height: .86; text-transform: uppercase; }
+  .viaje__cabeza p { margin: 0; font-family: var(--font-mono); font-size: var(--text-meta-sm); text-transform: uppercase; opacity: .6; }
+  .viaje__nota { margin: 0; display: grid; grid-template-columns: 60px 1fr; gap: 12px; font-family: var(--font-mono); font-size: var(--text-meta-sm); line-height: 1.4; text-transform: uppercase; }
+  .viaje__nota b { font-family: var(--font-display); font-weight: 400; }
+  .viaje__fig--4 { flex: 1 1 0; min-height: 140px; }
+  .viaje__corto { position: absolute; left: 12px; bottom: 10px; padding: 3px 9px; border-radius: var(--radius-pill); background: rgb(14 14 14 / .6); font-family: var(--font-mono); font-size: var(--text-meta-sm); text-transform: uppercase; }
+  .viaje__fig .escena__play { position: absolute; left: calc(50% - 90px); top: calc(50% - 28px); width: 180px; height: 56px; background: rgb(14 14 14 / .55); border: 0; cursor: pointer; backdrop-filter: blur(4px); }
+  .escena--viaje .escena__control { width: auto; gap: 10px; }
+
+  /* Fondos sin clip: las fotos como polaroids y la escena que espera los dibujos */
+  .escena__fondo--polaroids { display: flex; align-items: center; justify-content: center; gap: 2vw; padding-top: 2vh; }
+  .recuerdo {
+    margin: 0; width: min(27vw, 44vh, 400px); padding: 14px 14px 60px; background: var(--color-hueso);
+    box-shadow: 0 22px 44px rgb(0 0 0 / .55); transform: rotate(var(--r));
+  }
+  .recuerdo:nth-child(2) { translate: 0 -3vh; }
+  .escena__fondo .recuerdo img { position: static; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 25%; }
+  .escena__fondo--pendiente { background: #2a2926; display: flex; align-items: center; justify-content: center; }
+
+  /* El corto completo: una capa encima de todo, con sonido y controles */
+  .historia__pelicula { position: fixed; inset: 0; z-index: 40; background: #000; }
+  .historia__pelicula[hidden] { display: none; }
+  .historia__pelicula video { width: 100%; height: 100%; object-fit: contain; }
+  html:has(.historia__pelicula:not([hidden])) { overflow: hidden; }
+  .historia__cerrar {
+    position: absolute; z-index: 1; right: var(--spacing-gutter); top: 22px; height: 46px; padding: 0 22px; cursor: pointer;
+    background: var(--color-hueso); color: var(--color-noche); border: 0; border-radius: var(--radius-pill);
+    font-family: var(--font-mono); font-size: var(--text-meta); text-transform: uppercase;
+  }
+  .sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* Salida: se enciende la luz y vuelve el portafolio */
+  .historia__salida {
+    height: 42svh; min-height: 280px; scroll-snap-align: end; display: flex; justify-content: space-between; align-items: center; gap: 24px;
+    padding: 0 var(--spacing-gutter); background: var(--color-amarillo); color: var(--color-noche); text-decoration: none;
+  }
+  .historia__salida:hover { color: var(--color-azul); }
+  .historia__salida span { font-family: var(--font-display); font-size: clamp(3rem, 10vw, 9.5rem); line-height: .86; text-transform: uppercase; }
+  .historia__salida small { font-family: var(--font-mono); font-size: var(--text-meta); text-transform: uppercase; white-space: nowrap; }
+
+  /* Celular: el clip se recorta al centro y las cortinas se pierden, así que todas las escenas
+     ordenan lo mismo: titular arriba, texto y folio abajo, sobre un velo más fuerte */
+  @media (max-width: 900px) {
+    .historia { --arriba: 72px; }
+    .escena .chaptertitle { top: var(--arriba); bottom: auto; font-size: clamp(2.6rem, 12vw, 4.4rem); }
+    .escena .chaptertitle > span { max-width: none; }
+    .escena .escena__bio { left: var(--spacing-gutter); right: var(--spacing-gutter); top: auto; bottom: calc(4vh + 96px); width: auto; flex-direction: column; gap: 10px; }
+    .escena .escena__bio p { max-width: 34ch; }
+    .escena .escena__control { left: var(--spacing-gutter); right: var(--spacing-gutter); top: auto; bottom: 4vh; width: auto; gap: 10px; }
+    .escena__velo, .escena--franja .escena__velo { background: linear-gradient(to bottom, rgb(8 8 8 / .55), transparent 30%, transparent 45%, rgb(8 8 8 / .8)); }
+    .escena__baja { display: none; }
+    /* El viaje en celular: el pliego se vuelve una columna; cada plano entero (16:9) seguido de su nota */
+    html:has(.historia) { scroll-snap-type: y proximity; }
+    .escena--viaje { display: flex; flex-direction: column; height: auto; min-height: 0; gap: 14px; padding: var(--arriba) var(--spacing-gutter) 6vh; }
+    .viaje__texto { display: contents; }
+    .viaje__fig, .viaje__fig--4 { flex: none; min-height: 0; aspect-ratio: 16 / 9; }
+    .viaje__fig--1 { aspect-ratio: 4 / 5; }
+    .viaje__grande { font-size: 26vw; }
+    .viaje__cabeza { order: 1; } .viaje__fig--1 { order: 2; } .viaje__nota--1 { order: 3; }
+    .viaje__fig--2 { order: 4; } .viaje__nota--2 { order: 5; } .viaje__fig--3 { order: 6; } .viaje__nota--3 { order: 7; }
+    .viaje__fig--4 { order: 8; } .viaje__nota--4 { order: 9; } .escena--viaje .escena__control { order: 10; margin-top: 10px; }
+    .portada__col { left: var(--spacing-gutter); right: var(--spacing-gutter); width: auto; top: calc(var(--arriba) - 6px); }
+    .escena--entrada .chaptertitle { width: 100%; flex-direction: row; justify-content: space-between; }
+    .escena--entrada .chaptertitle > span + span { margin-top: 0; }
+    .portada__nombre { font-size: var(--text-meta-sm); margin-top: 8px; padding-top: 8px; }
+    .portada__ficha { display: none; }
+    .portada__col .escena__control { width: 100%; margin-top: 18px; }
+    .escena--entrada .escena__baja { display: none; }
+    .escena--entrada .escena__velo { background: linear-gradient(to bottom, rgb(0 0 0 / .35), transparent 25%, transparent 50%, rgb(0 0 0 / .85)); }
+    .escena__fondo .escena__portada img { width: 100%; mask-image: none; }
+    .js .escena__portada[data-reveal] { clip-path: inset(10% 30% 10% 30% round 24px); }
+    .js .escena__portada[data-reveal].is-visible { clip-path: inset(0 0 0 0 round 0); }
+    .escena__fondo--polaroids { gap: 0; padding-top: 0; }
+    .recuerdo { width: 42vw; padding: 8px 8px 34px; margin: 0 -8vw; }
+    .recuerdo:nth-child(2) { z-index: 1; }
+    .historia__salida { flex-direction: column; justify-content: center; align-items: flex-start; }
+  }
+
+  /* El cuarto y el alma: un túnel de polaroids viejas. Pantalla larga con lo de adentro fijo (sticky) y en perspectiva;
+     el mundo se acerca (--cam) y cada polaroid está a su distancia (--z) y a un lado (--x vw, --y vh, giro --r) */
+  .escena--alma { height: 620svh; overflow: clip; background: radial-gradient(ellipse at 50% 45%, #1b1813, #070605 70%); }
+  .escena--alma > .alma__fijo { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: hidden; perspective: 1000px; text-shadow: none; }
+  .alma__mundo { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; transform: translateZ(var(--cam, 0px)); }
+  .memoria {
+    position: absolute; left: 0; top: 0; width: min(31vw, 420px); aspect-ratio: 88 / 107; padding: 0; border: 0; background: none; cursor: pointer;
+    transform-style: preserve-3d; opacity: 0;
+    transform: translate(-50%, -50%) translate3d(calc(var(--x) * 1vw), calc(var(--y) * 1vh), calc(var(--z) * 1px)) rotate(calc(var(--r) * 1deg));
+  }
+  .memoria__cara {
+    position: absolute; inset: 0; backface-visibility: hidden; border-radius: 3px;
+    background: #e9dfc8 url('/img/grano-papel.svg'); background-size: 300px; background-blend-mode: multiply;
+    box-shadow: 0 18px 40px rgb(0 0 0 / .55), inset 0 0 30px rgb(120 90 40 / .25);
+    transition: visibility 0s .35s;
+  }
+  /* El giro: toda la tarjeta gira (ease simétrico) y las caras se cambian justo a mitad de vuelta, de canto */
+  .memoria__giro { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.45, 0, .55, 1); }
+  .memoria.is-volteada .memoria__giro { transform: rotateY(180deg); }
+  .memoria__frente { display: flex; flex-direction: column; padding: 6% 6% 0; }
+  .memoria__frente img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; filter: sepia(.45) saturate(.7) contrast(.92) brightness(.93); }
+  /* Viñeta y velo amarillento sobre la foto: el papel fotográfico viejo */
+  .memoria__frente::after { content: ''; position: absolute; left: 6%; right: 6%; top: 6%; aspect-ratio: 1; pointer-events: none;
+    background: radial-gradient(ellipse at center, transparent 55%, rgb(60 35 10 / .45)), linear-gradient(rgb(230 190 110 / .12), rgb(230 190 110 / .12)); }
+  .memoria__pie, .memoria__nota, .memoria__fecha { font-family: 'Caveat', cursive; font-weight: 500; color: #2b2620; }
+  .memoria__pie { flex: 1; display: grid; place-content: center; font-size: clamp(18px, 1.8vw, 26px); }
+  .memoria__frente img, .memoria__frente::after { backface-visibility: hidden; }
+  .memoria__reverso { visibility: hidden; transform: rotateY(180deg); display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 12%; text-align: left; }
+  .memoria__nota { font-size: clamp(20px, 2vw, 30px); line-height: 1.12; }
+  .memoria__fecha { align-self: flex-end; font-size: clamp(14px, 1.2vw, 18px); opacity: .6; }
+  .memoria.is-volteada .memoria__frente { visibility: hidden; }
+  .memoria.is-volteada .memoria__reverso { visibility: visible; }
+  .memoria:focus-visible { outline: none; }
+  .memoria:focus-visible .memoria__cara { box-shadow: 0 0 0 3px var(--color-amarillo), 0 18px 40px rgb(0 0 0 / .55); }
+
+  /* Titular partido arriba y el bloque de texto abajo, como en las otras escenas */
+  .alma__fijo > .chaptertitle, .alma__fijo > .escena__bio { position: absolute; z-index: 4; text-shadow: 0 1px 14px rgb(0 0 0 / .5); }
+  .alma__fijo > .escena__bio p { max-width: 340px; }
+  /* Bruma: todo lo que queda hacia los bordes se ve desenfocado; el centro, nítido */
+  .alma__bruma { position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, transparent 45%, #000 100%);
+    -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, transparent 45%, #000 100%);
+    background: radial-gradient(ellipse 70% 65% at 50% 50%, transparent 55%, rgb(5 4 3 / .55)); }
+  .alma__inicio { position: absolute; left: 0; right: 0; top: calc(var(--arriba) + clamp(4.4rem, 7.4vw, 8rem)); z-index: 4; text-align: center; pointer-events: none; padding: 0 var(--spacing-gutter); text-shadow: 0 1px 14px rgb(0 0 0 / .6); }
+  .alma__pista { margin: 0; font-family: var(--font-mono); font-size: var(--text-meta-sm); text-transform: uppercase; letter-spacing: .06em; opacity: .75; }
+  .alma__final { position: absolute; left: var(--spacing-gutter); right: var(--spacing-gutter); top: 50%; z-index: 3; translate: 0 -50%; margin: 0 auto; max-width: 18ch; text-align: center;
+    font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: clamp(2.4rem, 5.6vw, 5.8rem); line-height: .9; color: var(--color-amarillo);
+    opacity: 0; filter: blur(8px); transition: opacity .8s, filter .8s; pointer-events: none; }
+  .alma__final.is-on { opacity: 1; filter: none; }
+  .escena--alma .escena__control { position: absolute; z-index: 3; }
+
+  /* Sin movimiento: las polaroids en una mesa (cuadrícula), todas a la vista y volteables */
+  .alma--quieta { height: auto; }
+  .alma--quieta > .alma__fijo { position: relative; height: auto; perspective: none; padding: calc(var(--arriba) + 40px) var(--spacing-gutter) 160px; }
+  .alma--quieta .alma__inicio, .alma--quieta .alma__bruma { display: none; }
+  .alma--quieta > .alma__fijo > .chaptertitle, .alma--quieta > .alma__fijo > .escena__bio { position: relative; inset: auto; margin-bottom: 40px; }
+  .alma--quieta .alma__mundo { position: static; transform: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 32px; }
+  .alma--quieta .memoria { position: relative; opacity: 1; transform: rotate(calc(var(--r) * 1deg)); }
+  .alma--quieta .alma__final { position: relative; top: auto; translate: none; opacity: 1; filter: none; margin-top: 64px; }
+  .alma--quieta .memoria__cara { transition: none; }
+  @media (max-width: 900px) {
+    .escena--alma { height: 560svh; }
+    .memoria { width: 60vw; }
+    .alma__inicio { top: calc(var(--arriba) + 6.6rem); }
+  }
+}

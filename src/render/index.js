@@ -8,11 +8,12 @@ import { mediaFor } from '../data/media.js';
 import { WHATSAPP } from '../data/contact.js';
 import { Header, Footer, hasTone, HomeReel, WorksOverview, AllWorksPill, LogoIdent } from './organisms.js';
 export * from './system.js';
+export * from './historia.js';
 
 // <head> común: título, descripción, enlaces entre idiomas (hreflang) y el tono guardado
 export function head(ctx) {
   const project = ctx.page.project ? bySlug(ctx.page.project) : null;
-  const TITLES = { home: 'home.title', trabajos: 'works.title', sobre: 'about.title', contacto: 'contact.title', historia: 'story.title', sistema: 'system.title' };
+  const TITLES = { home: 'home.title', trabajos: 'works.title', sobre: 'about.title', contacto: 'contact.title', privacidad: 'privacy.title', historia: 'story.title', sistema: 'system.title' };
   const name = project ? project.title : ctx.t(TITLES[ctx.page.id]);
   const title = ctx.page.id === 'home' ? name : `${name} · ${ctx.t('meta.siteName')}`;
   // El tono claro se aplica antes de pintar para que no parpadee
@@ -33,7 +34,7 @@ export const footer = Footer;
 
 // Titular partido de cada página: <!--@title--> usa las claves <seccion>.left / .right
 export function title(ctx) {
-  const KEYS = { home: 'home', trabajos: 'works', sobre: 'about', contacto: 'contact', sistema: 'system' };
+  const KEYS = { home: 'home', trabajos: 'works', sobre: 'about', contacto: 'contact', privacidad: 'privacy', sistema: 'system' };
   const k = KEYS[ctx.page.id];
   if (ctx.page.id === 'home') return ChapterTitle({ left: ctx.t('home.first'), right: ctx.t('home.last'), label: `${ctx.t('home.first')} ${ctx.t('home.last')}` });
   return ChapterTitle({ left: ctx.t(`${k}.left`), right: ctx.t(`${k}.right`) });
@@ -99,6 +100,10 @@ export function contact(ctx) {
       </div>
       <div data-reveal style="--d:.16s">${FieldLabel({ id: 'c-tipo', label: ctx.t('contact.subject') })}</div>
       <div data-reveal style="--d:.22s">${FieldLabel({ id: 'c-mensaje', label: ctx.t('contact.message'), multiline: true })}</div>
+      <label class="contacto__acepto" data-reveal style="--d:.25s">
+        <input type="checkbox" name="autorizo" value="si" required>
+        <span>${t('consent')} <a href="${ctx.url('privacidad')}" target="_blank">${t('consentLink')}</a>.</span>
+      </label>
       <div class="contacto__enviar" data-reveal style="--d:.28s">
         ${ButtonPrimary({ label: ctx.t('contact.send'), type: 'submit' })}
         <button class="contacto__whatsapp" type="button" data-whatsapp="${WHATSAPP}"
@@ -123,6 +128,20 @@ export function contact(ctx) {
         [ctx.t('contact.availability'), ctx.t('contact.availabilityV')],
       ] })}
     </aside>
+  </div>`;
+}
+
+// Política de privacidad: tratamiento de los datos del formulario (Ley 1581 de 2012) y derechos de autor
+export function privacy(ctx) {
+  const t = (k) => ctx.t(`privacy.${k}`);
+  const secciones = ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8'];
+  return `<div class="legal">
+    <p class="legal__lead" data-reveal>${esc(t('lead'))}</p>
+    <p class="legal__fecha" data-reveal>${esc(t('updated'))}</p>
+    ${secciones.map((k, i) => `<section class="legal__bloque" data-reveal style="--d:${(0.04 * i).toFixed(2)}s">
+      <h2><span>${String(i + 1).padStart(2, '0')}</span>${esc(t(`${k}h`))}</h2>
+      <div class="legal__texto">${t(`${k}p`).split('\n').map((p) => `<p>${esc(p).replace('{mail}', `<a href="mailto:${esc(ctx.t('contact.mail'))}">${esc(ctx.t('contact.mail'))}</a>`)}</p>`).join('')}</div>
+    </section>`).join('')}
   </div>`;
 }
 

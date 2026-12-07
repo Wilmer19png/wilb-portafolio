@@ -4,7 +4,7 @@ import { esc, Pill, LangToggle, Logo, Tape, LightSwitch, ToneToggle } from './at
 import { NavGroup, SoundToggle, Signature } from './molecules.js';
 
 // Páginas con interruptor oscuro / claro: Sobre mí, Contacto, Trabajos y cada proyecto
-export const TONE_PAGES = ['sobre', 'contacto', 'trabajos'];
+export const TONE_PAGES = ['sobre', 'contacto', 'trabajos', 'privacidad'];
 export const hasTone = (ctx) => TONE_PAGES.includes(ctx.page.id) || ctx.page.template === 'proyecto';
 
 const isOn = (ctx, id) => ctx.page.id === id || (id === 'trabajos' && ctx.page.template === 'proyecto');
@@ -79,7 +79,7 @@ export function Footer(ctx) {
     </footer>`;
   }
   return `<footer class="footer">
-    ${credits}
+    <span class="footer__legal">${credits}<span class="footer__derechos">${esc(ctx.t('footer.rights'))}</span><a class="footer__privacidad" href="${ctx.url('privacidad')}"${ctx.page.id === 'privacidad' ? ' aria-current="page"' : ''}>${esc(ctx.t('footer.privacy'))}</a></span>
     ${ctx.page.id === 'sobre' ? LightSwitch({ href: ctx.url('historia'), label: ctx.t('footer.lightsOff') }) : ''}
   </footer>`;
 }
