@@ -41,6 +41,21 @@
   .escena__fases > [data-fase='focus'].is-on { color: var(--color-naranja); }
   .escena__fases > [data-fase='lit'].is-on { color: var(--color-amarillo); }
 
+  /* Detrás de la portada, en el negro: la ventana lloviendo bajo una noche casi negra. El mouse (o el dedo) es una
+     linterna que abre un círculo suave (--mx, --my, radio --r) y se agranda al moverse rápido. El retrato queda encima */
+  .escena--entrada .escena__fondo video { filter: saturate(.85) contrast(1.05); }
+  .oscuro__noche {
+    position: absolute; inset: 0; z-index: 1; background: rgb(0 0 0 / .97);
+    -webkit-mask-image: radial-gradient(circle var(--r, 150px) at var(--mx, 30%) var(--my, 50%), transparent 0, rgb(0 0 0 / .35) 45%, rgb(0 0 0 / .85) 75%, #000 100%);
+    mask-image: radial-gradient(circle var(--r, 150px) at var(--mx, 30%) var(--my, 50%), transparent 0, rgb(0 0 0 / .35) 45%, rgb(0 0 0 / .85) 75%, #000 100%);
+  }
+  .escena--entrada .escena__portada { z-index: 2; }
+  .oscuro__pista { transition: opacity 1.2s; }
+  .escena--entrada.is-alumbrada .oscuro__pista { opacity: 0; }
+  .oscuro__tacto { display: none; }
+  @media (hover: none) { .oscuro__mouse { display: none; } .oscuro__tacto { display: inline; } }
+  @media (prefers-reduced-motion: reduce) { .oscuro__noche { background: rgb(0 0 0 / .85); } }
+
   /* Entrada: el retrato (fondo negro puro) pegado a la derecha, como una tarjeta que se abre desde una franja;
      a su izquierda, el nombre en dos líneas, el texto y el folio (--texto: margen izquierdo) */
   .escena--entrada { background: #000; }
@@ -102,42 +117,248 @@
   }
   .escena.escena--secuencia > .escena.is-activo { opacity: 1; visibility: visible; transition: opacity .9s ease; }
 
-  /* viaje: los cuatro planos en una sola página, como un pliego de revista.
-     Grilla de planos a la izquierda (Fig. 01–03) y una columna de texto con filete: el titular, las notas
-     numeradas que remiten a cada plano, el último plano con el Play del corto (Fig. 04) y el folio. */
-  .escena--viaje {
-    display: grid; grid-template-columns: 1fr 1fr minmax(300px, .9fr); grid-template-rows: 1.7fr 1fr;
-    grid-template-areas: 'a a texto' 'b c texto'; gap: 10px;
-    padding: var(--arriba) var(--spacing-gutter) var(--spacing-gutter);
+  /* EL CUADERNO: se abre al final del túnel de polaroids. Cada pliego es una pantalla: el cuaderno abierto sobre la
+     mesa oscura, dos páginas de papel y la espiral al centro. Las fotos van pegadas con cinta (.pieza): al pasar el
+     mouse su clip corre; al tocarlas se voltean como una carta y muestran su reverso con la nota (.pieza__reverso). */
+  .escena--cuaderno, .alma__cuaderno {
+    --tinta: #16130f; --gris: rgb(22 19 15 / .55); --filete: rgb(22 19 15 / .2); --boli: #23409a;
+    --serif: 'Instrument Serif', Georgia, serif; --mano: 'Caveat', cursive;
   }
-  .escena.escena--viaje > * { position: relative; z-index: auto; text-shadow: none; }
-  .viaje__fig { position: relative; margin: 0; min-height: 0; overflow: hidden; background: var(--color-grafito); }
-  .viaje__fig video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .viaje__fig figcaption {
-    position: absolute; left: 12px; top: 10px; font-family: var(--font-mono); font-size: var(--text-meta-sm);
-    text-transform: uppercase; padding: 3px 9px; border-radius: var(--radius-pill); background: rgb(14 14 14 / .6);
+  .escena--cuaderno {
+    background: radial-gradient(ellipse at 50% 40%, #1d1913, #0a0907 75%);
   }
-  .viaje__fig--1 { grid-area: a; }
-  .viaje__fig--2 { grid-area: b; }
-  .viaje__fig--3 { grid-area: c; }
-  .viaje__grande {
-    position: absolute; left: 14px; bottom: -.06em; font-family: var(--font-display); font-size: clamp(5rem, 11vw, 12rem);
-    line-height: .8; text-transform: uppercase; color: var(--color-amarillo); text-shadow: 0 2px 30px rgb(0 0 0 / .5);
+  .escena.escena--cuaderno > * { text-shadow: none; }
+  .cuaderno__libro, .alma__cuaderno {
+    position: absolute; top: calc(var(--arriba) - 18px); bottom: 64px; left: var(--spacing-gutter); right: var(--spacing-gutter);
   }
-  .viaje__texto {
-    grid-area: texto; display: flex; flex-direction: column; gap: 14px; min-height: 0;
-    padding-left: 18px; border-left: 1px solid rgb(243 239 230 / .22);
+  .cuaderno__libro {
+    display: grid; grid-template-columns: 1fr 30px 1fr; color: var(--tinta);
+    filter: drop-shadow(0 24px 40px rgb(0 0 0 / .55));
   }
-  .viaje__cabeza { display: flex; flex-direction: column; gap: 8px; padding-bottom: 14px; border-bottom: 1px solid rgb(243 239 230 / .22); }
-  .viaje__cabeza b { font-family: var(--font-display); font-weight: 400; font-size: clamp(15px, 1.4vw, 20px); text-transform: uppercase; }
-  .viaje__cabeza span { font-family: var(--font-display); font-size: clamp(3rem, 6.4vw, 6.6rem); line-height: .86; text-transform: uppercase; }
-  .viaje__cabeza p { margin: 0; font-family: var(--font-mono); font-size: var(--text-meta-sm); text-transform: uppercase; opacity: .6; }
-  .viaje__nota { margin: 0; display: grid; grid-template-columns: 60px 1fr; gap: 12px; font-family: var(--font-mono); font-size: var(--text-meta-sm); line-height: 1.4; text-transform: uppercase; }
-  .viaje__nota b { font-family: var(--font-display); font-weight: 400; }
-  .viaje__fig--4 { flex: 1 1 0; min-height: 140px; }
-  .viaje__corto { position: absolute; left: 12px; bottom: 10px; padding: 3px 9px; border-radius: var(--radius-pill); background: rgb(14 14 14 / .6); font-family: var(--font-mono); font-size: var(--text-meta-sm); text-transform: uppercase; }
-  .viaje__fig .escena__play { position: absolute; left: calc(50% - 90px); top: calc(50% - 28px); width: 180px; height: 56px; background: rgb(14 14 14 / .55); border: 0; cursor: pointer; backdrop-filter: blur(4px); }
-  .escena--viaje .escena__control { width: auto; gap: 10px; }
+  .cuaderno__pagina {
+    position: relative; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding: clamp(14px, 2.2vh, 24px) clamp(18px, 2.2vw, 34px);
+    background: #ece6d8 url('/img/grano-papel.svg'); background-size: 300px; background-blend-mode: multiply;
+  }
+  /* la izquierda, lisa; la derecha, punteada como hoja de cuaderno. Las dos oscurecen hacia la espiral */
+  .cuaderno__pagina--izq { border-radius: 6px 0 0 6px; box-shadow: inset -40px 0 40px -30px rgb(60 45 25 / .35); }
+  .cuaderno__pagina--der {
+    border-radius: 0 6px 6px 0; box-shadow: inset 40px 0 40px -30px rgb(60 45 25 / .35);
+    background-image: radial-gradient(rgb(22 19 15 / .16) 1px, transparent 1.4px), url('/img/grano-papel.svg');
+    background-size: 22px 22px, 300px;
+  }
+  /* los agujeros de la espiral en el borde de cada página */
+  .cuaderno__pagina::before {
+    content: ''; position: absolute; top: 10px; bottom: 10px; width: 12px; pointer-events: none;
+    background: radial-gradient(circle, #0d0b08 3.2px, transparent 3.8px) 50% 0 / 12px 26px repeat-y;
+  }
+  .cuaderno__pagina--izq::before { right: 4px; }
+  .cuaderno__pagina--der::before { left: 4px; }
+  .cuaderno__espiral {
+    position: relative; z-index: 3; margin: 10px -12px;
+    background: repeating-linear-gradient(to bottom, transparent 0 9px, #3a352d 9px 11px, #b9b2a4 11px 13px, #6d675c 13px 15px, transparent 15px 26px);
+    border-radius: 6px;
+  }
+  .cuaderno__cabezal, .cuaderno__pie {
+    display: flex; justify-content: space-between; gap: 16px; padding-bottom: 7px; border-bottom: 1px solid var(--tinta);
+    font-family: var(--font-mono); font-size: var(--text-meta-xs); text-transform: uppercase; letter-spacing: .08em;
+  }
+  .cuaderno__hoja { position: relative; flex: 1 1 0; min-height: 0; }
+  /* Una sola pantalla: las páginas de cada lado apiladas; se ve la del pliego activo */
+  .cuaderno__lado { position: relative; min-height: 0; }
+  /* Cerrado (pliego 0): solo la tapa a la derecha de la espiral, y el libro corrido para quedar al centro.
+     Al abrirse la tapa gira y el libro se desliza a su lugar con el mismo tiempo y la misma curva que la hoja */
+  .cuaderno__libro { transition: translate 1.25s cubic-bezier(.65, 0, .35, 1); }
+  .escena--cuaderno.es-cerrado .cuaderno__libro { translate: calc(-25% + 7.5px) 0; }
+  .cuaderno__pagina--nada { background: none; box-shadow: none; }
+  .cuaderno__tapa { padding: 0; border-radius: 0 10px 10px 0; background: #1c1a17; }
+  .cuaderno__tapa-cara {
+    position: absolute; inset: 0; display: grid; place-items: center; border-radius: inherit;
+    background: radial-gradient(ellipse at 30% 20%, rgb(255 255 255 / .06), transparent 60%), #1c1a17 url('/img/grano-papel.svg');
+    background-size: auto, 260px; background-blend-mode: multiply;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / .05), inset 18px 0 30px -14px rgb(0 0 0 / .7);
+  }
+  .cuaderno__tapa-cara::after { /* el elástico */
+    content: ''; position: absolute; top: 0; bottom: 0; right: 9%; width: 12px; background: linear-gradient(90deg, #0d0c0b, #2a2622 50%, #0d0c0b);
+  }
+  .cuaderno__etiqueta {
+    width: 64%; padding: clamp(16px, 2.4vw, 32px); rotate: -1.2deg; color: var(--tinta); text-align: center;
+    background: #ece6d8 url('/img/grano-papel.svg'); background-size: 300px; background-blend-mode: multiply;
+    box-shadow: 0 2px 6px rgb(0 0 0 / .4); display: grid; gap: 12px;
+  }
+  .cuaderno__etiqueta p { margin: 0; }
+  .cuaderno__etiqueta-kicker, .cuaderno__etiqueta-firma { font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+  .cuaderno__etiqueta-kicker { padding-bottom: 10px; border-bottom: 1px solid currentColor; }
+  .cuaderno__etiqueta-titulo { display: grid; line-height: .9; }
+  .cuaderno__etiqueta-titulo span { font-family: var(--font-display); text-transform: uppercase; font-size: clamp(2rem, 3.6vw, 4.2rem); }
+  .cuaderno__etiqueta-titulo em { font-family: var(--serif); font-size: clamp(1.6rem, 2.6vw, 3rem); }
+  .cuaderno__etiqueta-firma { font-family: var(--mano); font-size: clamp(18px, 1.5vw, 24px); letter-spacing: 0; text-transform: none; color: var(--boli); }
+  .cuaderno__lado > .cuaderno__pagina { position: absolute; inset: 0; visibility: hidden; }
+  .cuaderno__lado > .cuaderno__pagina.is-activa { visibility: visible; }
+  /* La hoja que gira sobre la espiral: frente = la página que se va, dorso = la que llega. Gira desde el centro
+     de la espiral (15px afuera del borde de la página), así cae justo sobre la otra página */
+  .cuaderno__giro { position: absolute; inset: 0; z-index: 10; transform-style: preserve-3d; pointer-events: none; will-change: transform; }
+  .cuaderno__lado--der > .cuaderno__giro { transform-origin: -15px 50%; }
+  .cuaderno__lado--izq > .cuaderno__giro { transform-origin: calc(100% + 15px) 50%; }
+  .cuaderno__cara { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  /* la sombra que la hoja echa sobre la página de abajo mientras gira */
+  .cuaderno__caida { position: absolute; inset: 0; z-index: 9; pointer-events: none; opacity: 0; }
+  .cuaderno__caida--der { background: linear-gradient(90deg, rgb(30 20 8 / .55), rgb(30 20 8 / .15) 45%, transparent 80%); }
+  .cuaderno__caida--izq { background: linear-gradient(270deg, rgb(30 20 8 / .55), rgb(30 20 8 / .15) 45%, transparent 80%); }
+  .cuaderno__cara--dorso { transform: rotateY(180deg); }
+  .cuaderno__cara > .cuaderno__pagina { position: absolute; inset: 0; visibility: visible; }
+  .cuaderno__sombra { position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: 0; background: linear-gradient(90deg, rgb(40 28 12 / .45), rgb(40 28 12 / .08) 40%, transparent); }
+  .cuaderno__lado--izq .cuaderno__sombra { background: linear-gradient(270deg, rgb(40 28 12 / .45), rgb(40 28 12 / .08) 40%, transparent); }
+  /* La esquina de abajo de cada página también pasa la hoja */
+  .cuaderno__lado::after { content: ''; position: absolute; bottom: 0; width: 70px; height: 70px; z-index: 6; cursor: pointer;
+    background: linear-gradient(135deg, transparent 50%, rgb(60 45 25 / .12) 50%, rgb(255 255 255 / .35) 100%); opacity: 0; transition: opacity .3s; }
+  .cuaderno__lado--der::after { right: 0; }
+  .cuaderno__lado--izq::after { left: 0; transform: scaleX(-1); }
+  .escena--cuaderno:not(.es-final) .cuaderno__lado--der:hover::after, .escena--cuaderno:not(.es-inicio) .cuaderno__lado--izq:hover::after { opacity: 1; }
+  .escena--cuaderno.es-final .cuaderno__lado--der::after, .escena--cuaderno.es-inicio .cuaderno__lado--izq::after { display: none; }
+
+  .cuaderno__control { left: var(--spacing-gutter); right: var(--spacing-gutter); bottom: 12px; display: flex; align-items: center; gap: 18px; }
+  .cuaderno__folios { flex: 1; min-width: 0; }
+  .cuaderno__folio:not(.is-activa) { display: none; }
+  .cuaderno__pasar {
+    flex: none; width: 40px; height: 32px; border-radius: var(--radius-pill); border: 1px solid rgb(243 239 230 / .35); background: none;
+    color: var(--color-hueso); font-family: var(--font-mono); font-size: 16px; cursor: pointer; transition: background .2s, color .2s, opacity .2s;
+  }
+  .cuaderno__pasar:hover:not(:disabled) { background: var(--color-hueso); color: var(--color-noche); }
+  .cuaderno__pasar:disabled { opacity: .25; cursor: default; }
+  .cuaderno__control .escena__control { position: relative; inset: auto; width: auto; flex-direction: row; align-items: center; gap: 22px; }
+  .cuaderno__control .escena__progreso { flex: 1; height: 6px; }
+  .cuaderno__control .folio { white-space: nowrap; }
+
+  /* Titulares del cuaderno: Anton + serif cursiva (como el de la revista) */
+  .cuaderno__titulo, .viaje__titulo { margin: 0; font-weight: 400; line-height: .84; font-size: clamp(2.6rem, min(5.2vw, 9vh), 6rem); }
+  .cuaderno__titulo span, .viaje__titulo span { font-family: var(--font-display); text-transform: uppercase; }
+  .cuaderno__titulo em, .viaje__titulo em { font-family: var(--serif); font-style: italic; letter-spacing: -.01em; }
+  .cuaderno__bloque { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 10px; max-width: 96%; }
+  .cuaderno__entradilla, .viaje__entradilla { margin: 0; font-family: var(--serif); font-size: clamp(1.05rem, min(1.45vw, 2.6vh), 1.6rem); line-height: 1.12; max-width: 36ch; }
+  .cuaderno__instruccion { margin: 0; font-family: var(--font-mono); font-size: var(--text-meta-xs); text-transform: uppercase; color: var(--gris); max-width: 36ch; }
+
+  /* Una foto pegada: marco blanco de copia, cinta arriba, pie a mano */
+  .pieza { position: absolute; z-index: 1; margin: 0; left: calc(var(--l) * 1%); top: calc(var(--t) * 1%); width: calc(var(--w) * 1%); rotate: var(--r); }
+  .pieza:hover, .pieza.is-volteada, .pieza:focus-within { z-index: 4; }
+  .pieza__marco { position: relative; }
+  /* La foto es una carta: al tocarla se levanta, gira sobre su eje (rotateY) y se asienta mostrando el reverso */
+  .pieza__foto {
+    position: relative; display: block; width: 100%; padding: 0; margin: 0; border: 0; background: none; color: inherit; cursor: pointer;
+    perspective: 1400px; transition: translate .5s cubic-bezier(.3, .7, .2, 1);
+  }
+  div.pieza__foto { cursor: default; }
+  .pieza__giro {
+    position: relative; display: block; transform-style: preserve-3d;
+    transition: transform .9s cubic-bezier(.55, .05, .25, 1);
+  }
+  .pieza__cara {
+    display: block; padding: 6px; border-radius: 2px; background: #f8f5ee;
+    box-shadow: 0 10px 22px rgb(30 20 10 / .35), 0 1px 2px rgb(30 20 10 / .3); transition: box-shadow .5s;
+    backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  }
+  .pieza__frente { position: relative; }
+  .pieza__frente video, .pieza__frente img { display: block; width: 100%; aspect-ratio: var(--a, 16/9); object-fit: cover; background: var(--color-grafito); }
+  .pieza__foto:hover .pieza__cara { box-shadow: 0 16px 30px rgb(30 20 10 / .4), 0 1px 2px rgb(30 20 10 / .3); }
+  .pieza__foto:focus-visible { outline: 3px solid var(--color-naranja); outline-offset: 3px; }
+  /* Polaroid: marco ancho abajo con el pie escrito adentro, la copia un poco gastada */
+  .pieza--polaroid .pieza__cara { padding: 6% 6% 24%; background: #f3efe4; }
+  .pieza--polaroid .pieza__frente img { filter: grayscale(1) contrast(1.08) brightness(.96); }
+  .pieza--polaroid figcaption { position: absolute; z-index: 2; left: 0; right: 0; bottom: 5%; margin: 0; pointer-events: none; font-size: clamp(18px, 1.5vw, 26px); transition: opacity .3s; }
+  .pieza--polaroid.is-volteada figcaption { opacity: 0; }
+  /* El reverso: papel fotográfico viejo, la foto en espejo traspasada, la nota a mano y su pie */
+  .pieza__reverso {
+    position: absolute; inset: 0; transform: rotateY(180deg); overflow: hidden;
+    display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 9% 10%;
+    background: #ebe3d1 url('/img/grano-papel.svg'); background-size: 260px; background-blend-mode: multiply;
+  }
+  .pieza__espejo { position: absolute; inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); object-fit: cover; transform: scaleX(-1);
+    opacity: .14; filter: grayscale(1) blur(1.2px) contrast(1.3); mix-blend-mode: multiply; pointer-events: none; }
+  .pieza__nota { position: relative; font-family: var(--mano); font-weight: 500; font-size: clamp(16px, 1.35vw, 25px); line-height: 1.06; color: var(--boli); text-align: left; text-wrap: pretty; }
+  .pieza__fecha { position: relative; align-self: flex-end; font-family: var(--mano); font-size: clamp(13px, 1vw, 17px); color: var(--gris); }
+  .pieza.is-volteada .pieza__giro { transform: rotateY(180deg); }
+  .pieza.is-volteada .pieza__foto { translate: 0 -6px; }
+  .pieza.is-volteada .pieza__cara { box-shadow: 0 22px 36px rgb(30 20 10 / .38), 0 1px 2px rgb(30 20 10 / .3); }
+  .pieza__cinta {
+    position: absolute; left: 50%; top: -11px; z-index: 2; width: min(38%, 90px); height: 22px; translate: -50% 0; rotate: -4deg;
+    background: rgb(236 222 170 / .78); box-shadow: 0 1px 2px rgb(0 0 0 / .15); transition: opacity .3s;
+    mask-image: linear-gradient(90deg, transparent 0 2px, #000 2px calc(100% - 2px), transparent 0);
+  }
+  .pieza.is-volteada .pieza__cinta { opacity: 0; }
+  .pieza figcaption { margin-top: 6px; font-family: var(--mano); font-size: clamp(16px, 1.25vw, 22px); line-height: 1; color: var(--tinta); text-align: center; }
+  .cuaderno__mano {
+    position: absolute; margin: 0; left: calc(var(--l) * 1%); top: calc(var(--t) * 1%); width: calc(var(--w) * 1%); rotate: var(--r);
+    font-family: var(--mano); font-weight: 500; font-size: clamp(20px, 1.9vw, 32px); line-height: 1; color: var(--boli);
+  }
+  .cuaderno__mano--libre { position: static; width: auto; rotate: -1.5deg; }
+
+  /* Pliego 3: las redes: el plano del celular; a la derecha el escrito y la silueta tras la persiana */
+  .redes__escrito { max-width: 92%; }
+
+  /* Pliego 2: la cocina, sus frases a mano y un escrito */
+  .cuaderno__lista {
+    position: absolute; left: 6%; right: 4%; bottom: 0; margin: 0; padding-left: 1.2em; display: grid; gap: 4px;
+    font-family: var(--mano); font-weight: 500; font-size: clamp(19px, 1.7vw, 28px); line-height: 1.05; color: var(--boli);
+  }
+  .cuaderno__escrito { position: relative; z-index: 1; columns: 1; }
+  /* sangría: los textos no van pegados al borde de la hoja */
+  @media (min-width: 901px) {
+    .cuaderno__hoja > :is(.cuaderno__bloque, .cuaderno__escrito, .cuaderno__poema, .viaje__texto) { padding-inline: clamp(10px, 1.5vw, 26px); }
+  }
+  .cuaderno__escrito h4 { margin: 0 0 8px; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(1.4rem, min(2.2vw, 3.8vh), 2.4rem); line-height: 1; }
+  .cuaderno__escrito p { margin: 0 0 .55em; max-width: 62ch; font-family: var(--serif); font-size: clamp(14px, min(1.12vw, 2.05vh), 18px); line-height: 1.32; text-wrap: pretty; }
+  .cuaderno__escrito p:first-of-type::first-letter, .viaje__cuerpo p:first-child::first-letter {
+    float: left; font-family: var(--font-display); font-size: 3.4em; line-height: .8; padding: .06em .08em 0 0; color: var(--color-naranja);
+  }
+
+  /* Pliego 3: la revista del viaje dentro del cuaderno */
+  .viaje__fotos { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1.7fr 1fr; gap: 14px 14px; }
+  .viaje__fig { min-height: 0; display: flex; flex-direction: column; gap: 5px; }
+  .viaje__fig--1 { grid-column: 1 / -1; }
+  .pieza--libre { position: relative; left: auto; top: auto; width: auto; rotate: none; flex: 1 1 0; min-height: 0; }
+  .pieza--libre .pieza__marco, .pieza--libre .pieza__foto, .pieza--libre .pieza__giro, .pieza--libre .pieza__frente { height: 100%; }
+  .pieza--libre .pieza__frente video, .pieza--libre .pieza__frente img { height: 100%; aspect-ratio: auto; }
+  .viaje__leyenda { margin: 0; font-family: var(--serif); font-style: italic; font-size: clamp(12.5px, .98vw, 15px); line-height: 1.15; color: var(--gris); }
+  .viaje__leyenda b { font-family: var(--font-mono); font-style: normal; font-weight: 400; font-size: var(--text-meta-xs); text-transform: uppercase; color: var(--tinta); margin-right: 4px; }
+  .viaje__texto { position: absolute; inset: 0; display: flex; flex-direction: column; gap: clamp(6px, 1.2vh, 12px); }
+  .viaje__firma { margin: 0; font-family: var(--font-mono); font-size: var(--text-meta-xs); text-transform: uppercase; letter-spacing: .06em; color: var(--gris); }
+  .viaje__cuerpo {
+    columns: 2; column-gap: clamp(16px, 1.8vw, 28px); column-rule: 1px solid var(--filete); padding-top: 8px; border-top: 1px solid var(--filete);
+    font-family: var(--font-sans); font-size: clamp(12px, min(.9vw, 1.65vh), 14.5px); line-height: 1.42;
+  }
+  .viaje__cuerpo p { margin: 0 0 .55em; text-wrap: pretty; }
+  .viaje__cierre { flex: 1 1 0; min-height: 100px; display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(12px, 1.4vw, 22px); }
+  .viaje__cita { margin: 0; align-self: center; padding: 8px 0; border-top: 2px solid var(--tinta); border-bottom: 1px solid var(--filete); }
+  .viaje__cita p { margin: 0; font-family: var(--serif); font-style: italic; font-size: clamp(1.15rem, min(1.8vw, 3.1vh), 2rem); line-height: 1.05; }
+  .viaje__corto { position: absolute; left: 12px; bottom: 12px; padding: 3px 9px; border-radius: var(--radius-pill); background: rgb(14 14 14 / .6); color: var(--color-hueso); font-family: var(--font-mono); font-size: var(--text-meta-xs); text-transform: uppercase; }
+  .viaje__fig .escena__play { position: absolute; left: calc(50% - 70px); top: calc(50% - 22px); width: 140px; height: 44px; background: rgb(14 14 14 / .55); color: var(--color-hueso); border: 0; cursor: pointer; backdrop-filter: blur(4px); }
+
+  /* Pliego 4: el poema, los dibujos de anatomía y el cierre (el origen) */
+  .cuaderno__poema { display: flex; flex-direction: column; gap: 10px; height: 100%; }
+  /* El poema (Yayo Gonzales) cruza el pliego: a la izquierda título, entradilla y cuatro estrofas a dos columnas;
+     a la derecha el resto y, al lado, los dibujos de anatomía. Las estrofas nunca se parten */
+  .cuaderno__poema .cuaderno__titulo { font-size: clamp(1.8rem, min(3vw, 5.4vh), 3.8rem); white-space: nowrap; }
+  .poema__dek { margin: 0; font-family: var(--serif); font-style: italic; font-size: clamp(1.1rem, min(1.6vw, 2.8vh), 1.7rem); line-height: 1.1; }
+  .poema__dek mark { color: inherit; padding: 0 .1em; background: linear-gradient(transparent 52%, rgb(245 197 24 / .6) 52%, rgb(245 197 24 / .6) 92%, transparent 92%); }
+  .poema__versos { font-family: var(--serif); font-size: clamp(11px, min(.98vw, 1.66vh), 16.5px); line-height: 1.18; }
+  .poema__versos p { margin: 0 0 .6em; white-space: pre-line; break-inside: avoid; }
+  .poema__versos--cols { margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--filete); columns: 2; column-gap: clamp(16px, 2vw, 30px); column-rule: 1px solid var(--filete); }
+  .poema__versos--cols p:first-child::first-letter { float: left; font-family: var(--font-display); font-size: 3.3em; line-height: .8; padding: .05em .08em 0 0; color: var(--color-naranja); }
+  .poema__frase { position: absolute; inset: 0; display: grid; place-items: center; }
+  .poema__frase .cuaderno__mano { max-width: 24ch; text-align: center; font-size: clamp(24px, 2.3vw, 40px); line-height: 1.1; rotate: -2deg; }
+  .cuaderno__autor { margin: 0; font-family: var(--mano); font-size: 24px; color: var(--boli); }
+  .cuaderno__rotulo { margin: 0 0 10px; font-family: var(--font-mono); font-size: var(--text-meta-xs); text-transform: uppercase; letter-spacing: .06em; color: var(--gris); }
+  /* Los dibujos de anatomía, dibujados sobre la hoja (multiplican con el papel) y la nota a mano al lado */
+  .cuaderno__dibujos { display: grid; grid-template-columns: 1fr 1fr .9fr; align-items: end; gap: 10px; height: 56%; }
+  .cuaderno__dibujo { margin: 0; height: 100%; min-height: 0; }
+  .cuaderno__dibujo img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: bottom; mix-blend-mode: multiply; filter: contrast(1.15); }
+  .cuaderno__dibujo--2 { rotate: 2deg; }
+  .cuaderno__dibujos-nota { align-self: center; font-size: clamp(17px, 1.45vw, 25px); line-height: 1.08; }
+  /* bocetos sueltos en los márgenes, a lápiz */
+  .cuaderno__boceto { position: absolute; z-index: 0; left: calc(var(--l) * 1%); top: calc(var(--t) * 1%); width: calc(var(--w) * 1%); rotate: var(--r);
+    mix-blend-mode: multiply; opacity: .9; filter: contrast(1.25); pointer-events: none; }
+  .cuaderno__origen { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 8px; }
+  .cuaderno__identidad { margin: 0; font-family: var(--font-display); text-transform: uppercase; font-size: clamp(1.8rem, min(3vw, 5vh), 3.4rem); line-height: .9; }
+  .cuaderno__origen small { font-family: var(--font-mono); font-size: var(--text-meta-xs); text-transform: uppercase; color: var(--gris); }
 
   /* Fondos sin clip: las fotos como polaroids y la escena que espera los dibujos */
   .escena__fondo--polaroids { display: flex; align-items: center; justify-content: center; gap: 2vw; padding-top: 2vh; }
@@ -147,6 +368,7 @@
   }
   .recuerdo:nth-child(2) { translate: 0 -3vh; }
   .escena__fondo .recuerdo img { position: static; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 25%; }
+  /* Más allá de Wilmer: los dibujos de anatomía en trazo claro sobre la oscuridad */
   .escena__fondo--pendiente { background: #2a2926; display: flex; align-items: center; justify-content: center; }
 
   /* El corto completo: una capa encima de todo, con sonido y controles */
@@ -181,16 +403,40 @@
     .escena .escena__control { left: var(--spacing-gutter); right: var(--spacing-gutter); top: auto; bottom: 4vh; width: auto; gap: 10px; }
     .escena__velo, .escena--franja .escena__velo { background: linear-gradient(to bottom, rgb(8 8 8 / .55), transparent 30%, transparent 45%, rgb(8 8 8 / .8)); }
     .escena__baja { display: none; }
-    /* El viaje en celular: el pliego se vuelve una columna; cada plano entero (16:9) seguido de su nota */
+    /* El cuaderno en celular: sin espiral, una página bajo la otra; las fotos se apilan en la hoja con su giro */
     html:has(.historia) { scroll-snap-type: y proximity; }
-    .escena--viaje { display: flex; flex-direction: column; height: auto; min-height: 0; gap: 14px; padding: var(--arriba) var(--spacing-gutter) 6vh; }
-    .viaje__texto { display: contents; }
-    .viaje__fig, .viaje__fig--4 { flex: none; min-height: 0; aspect-ratio: 16 / 9; }
-    .viaje__fig--1 { aspect-ratio: 4 / 5; }
-    .viaje__grande { font-size: 26vw; }
-    .viaje__cabeza { order: 1; } .viaje__fig--1 { order: 2; } .viaje__nota--1 { order: 3; }
-    .viaje__fig--2 { order: 4; } .viaje__nota--2 { order: 5; } .viaje__fig--3 { order: 6; } .viaje__nota--3 { order: 7; }
-    .viaje__fig--4 { order: 8; } .viaje__nota--4 { order: 9; } .escena--viaje .escena__control { order: 10; margin-top: 10px; }
+    .escena--cuaderno { height: auto; min-height: 0; padding: var(--arriba) 10px 24px; }
+    .escena.escena--cuaderno > * { position: relative; }
+    .cuaderno__libro { position: relative; inset: auto; display: flex; flex-direction: column; gap: 10px; }
+    .cuaderno__lado { display: contents; }
+    .cuaderno__lado::after, .cuaderno__pasar { display: none; }
+    .cuaderno__lado > .cuaderno__pagina { position: relative; inset: auto; visibility: visible; order: var(--o); }
+    .cuaderno__espiral { display: none; }
+    .escena--cuaderno.es-cerrado .cuaderno__libro { translate: none; }
+    .cuaderno__pagina--nada { display: none; }
+    .cuaderno__tapa { aspect-ratio: 3 / 4; border-radius: 10px; }
+    .cuaderno__pagina, .cuaderno__pagina--izq, .cuaderno__pagina--der { border-radius: 6px; box-shadow: none; }
+    .cuaderno__pagina::before { display: none; }
+    .cuaderno__hoja { flex: none; display: flex; flex-direction: column; gap: 26px; padding: 8px 0 4px; }
+    .cuaderno__boceto { position: relative; left: auto; top: auto; width: 46%; align-self: center; }
+    .pieza, .cuaderno__mano, .cuaderno__lista, .viaje__fotos, .viaje__texto, .cuaderno__origen { position: relative; left: auto; top: auto; inset: auto; }
+    .pieza { width: 86%; }
+    .cuaderno__hoja > .pieza:nth-of-type(even) { align-self: flex-end; }
+    .cuaderno__mano { width: auto; }
+    .viaje__fotos { display: flex; flex-direction: column; gap: 18px; }
+    .viaje__fig .pieza--libre { flex: none; }
+    .pieza--libre .pieza__foto, .pieza--libre .pieza__marco, .pieza--libre .pieza__giro, .pieza--libre .pieza__frente { height: auto; }
+    .pieza--libre .pieza__frente video, .pieza--libre .pieza__frente img { height: auto; aspect-ratio: 16 / 9; }
+    .viaje__fig--1 .pieza--libre .pieza__frente video { aspect-ratio: 4 / 5; }
+    .viaje__cuerpo { columns: 1; font-size: 15px; }
+    .viaje__cierre { display: flex; flex-direction: column; }
+    .poema__frase { position: relative; padding: 40px 0; }
+    .poema__versos--cols { columns: 1; }
+    .cuaderno__dibujos { height: auto; grid-template-columns: 1fr 1fr; }
+    .cuaderno__dibujo { aspect-ratio: 3 / 5; }
+    .cuaderno__dibujos-nota { grid-column: 1 / -1; }
+    .cuaderno__control { left: auto; right: auto; bottom: auto; margin-top: 14px; display: block; }
+    .cuaderno__control .escena__control { position: relative; left: auto; right: auto; bottom: auto; flex-direction: column; align-items: stretch; gap: 10px; }
     .portada__col { left: var(--spacing-gutter); right: var(--spacing-gutter); width: auto; top: calc(var(--arriba) - 6px); }
     .escena--entrada .chaptertitle { width: 100%; flex-direction: row; justify-content: space-between; }
     .escena--entrada .chaptertitle > span + span { margin-top: 0; }
@@ -210,13 +456,13 @@
 
   /* El cuarto y el alma: un túnel de polaroids viejas. Pantalla larga con lo de adentro fijo (sticky) y en perspectiva;
      el mundo se acerca (--cam) y cada polaroid está a su distancia (--z) y a un lado (--x vw, --y vh, giro --r) */
-  .escena--alma { height: 620svh; overflow: clip; background: radial-gradient(ellipse at 50% 45%, #1b1813, #070605 70%); }
+  .escena--alma { height: 560svh; overflow: clip; background: radial-gradient(ellipse at 50% 45%, #1b1813, #070605 70%); }
   .escena--alma > .alma__fijo { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: hidden; perspective: 1000px; text-shadow: none; }
   .alma__mundo { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; transform: translateZ(var(--cam, 0px)); }
   .memoria {
-    position: absolute; left: 0; top: 0; width: min(31vw, 420px); aspect-ratio: 88 / 107; padding: 0; border: 0; background: none; cursor: pointer;
+    position: absolute; left: 0; top: 0; width: min(28vw, 390px); aspect-ratio: 88 / 107; padding: 0; border: 0; background: none; cursor: pointer;
     transform-style: preserve-3d; opacity: 0;
-    transform: translate(-50%, -50%) translate3d(calc(var(--x) * 1vw), calc(var(--y) * 1vh), calc(var(--z) * 1px)) rotate(calc(var(--r) * 1deg));
+    transform: translate(-50%, -50%) translate3d(calc(var(--x) * 1vw), calc(var(--y) * 1vh), calc(var(--z) * 1px)) rotate(calc(var(--r) * 1deg)) scale(var(--s, 1));
   }
   .memoria__cara {
     position: absolute; inset: 0; backface-visibility: hidden; border-radius: 3px;
@@ -259,6 +505,22 @@
     opacity: 0; filter: blur(8px); transition: opacity .8s, filter .8s; pointer-events: none; }
   .alma__final.is-on { opacity: 1; filter: none; }
   .escena--alma .escena__control { position: absolute; z-index: 3; }
+  /* Al final del túnel se abre el cuaderno: crece desde el centro hasta quedar donde empieza el primer pliego */
+  .alma__fijo > .alma__cuaderno {
+    z-index: 6; display: grid; grid-template-columns: 1fr 30px 1fr; pointer-events: none;
+    translate: calc(-25% + 7.5px) 0; opacity: var(--k, 0);
+    transform: scale(calc(.3 + var(--k, 0) * .7)) rotate(calc((1 - var(--k, 0)) * -6deg)); transform-origin: 75% 50%;
+    filter: drop-shadow(0 24px 40px rgb(0 0 0 / .55));
+  }
+  .alma__cuaderno > .cuaderno__tapa { position: relative; }
+  /* Túnel y cuaderno seguidos: el cuaderno sube 100svh y queda encima del último cuadro del túnel, invisible hasta que
+     el túnel termina; entonces aparece justo donde estaba el cuaderno cerrado del túnel (mismo fondo, mismo lugar) */
+  .escena--cuaderno.es-seguido { margin-top: -100svh; background: radial-gradient(ellipse at 50% 45%, #1b1813, #070605 70%); opacity: 0; pointer-events: none; }
+  .escena--cuaderno.es-seguido.is-destapado { opacity: 1; pointer-events: auto; }
+  .escena--alma.es-fin .alma__cuaderno { visibility: hidden; }
+  .alma__fijo > .chaptertitle, .alma__fijo > .escena__bio > *, .escena--alma .escena__control > * { opacity: calc(1 - var(--k, 0) * 1.6); }
+  .alma__cuaderno .cuaderno__espiral { grid-column: 2; }
+  .alma--quieta .alma__cuaderno { display: none; }
 
   /* Sin movimiento: las polaroids en una mesa (cuadrícula), todas a la vista y volteables */
   .alma--quieta { height: auto; }
@@ -270,8 +532,121 @@
   .alma--quieta .alma__final { position: relative; top: auto; translate: none; opacity: 1; filter: none; margin-top: 64px; }
   .alma--quieta .memoria__cara { transition: none; }
   @media (max-width: 900px) {
-    .escena--alma { height: 560svh; }
+    .escena--alma { height: 500svh; }
+    .alma__cuaderno { top: calc(var(--arriba) - 18px); bottom: 24px; left: 10px; right: 10px; }
     .memoria { width: 60vw; }
     .alma__inicio { top: calc(var(--arriba) + 6.6rem); }
+  }
+
+  /* EL LIBRITO: cierra el cuaderno. Cerrado sobre la página derecha (con el grosor de sus hojas); al tocarlo se
+     abre en grande sobre todo, con la nota al lado, y se hojea con el mismo giro del cuaderno */
+  .librito-nota p { margin: 0 0 .6em; max-width: 36ch; font-family: var(--serif, 'Instrument Serif', Georgia, serif); font-size: clamp(1.05rem, min(1.45vw, 2.6vh), 1.55rem); line-height: 1.2; text-wrap: pretty; }
+  .librito-nota .librito-nota__firma { margin-top: 14px; font-family: 'Caveat', cursive; font-weight: 500; font-size: clamp(22px, 2vw, 32px); color: var(--boli, #9fb4ff); rotate: -2deg; }
+  .librito-mesa { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; }
+  .librito-cerrado {
+    position: relative; width: min(44%, 270px); aspect-ratio: 2 / 3; padding: 0; border: 0; border-radius: 2px 4px 4px 2px; cursor: pointer;
+    rotate: -4deg; transition: translate .5s var(--ease-salida), rotate .5s var(--ease-salida);
+    box-shadow: 2px 2px 0 #f6f2e8, 4px 4px 0 #ddd5c4, 6px 6px 0 #f6f2e8, 8px 8px 0 #cfc6b3, 10px 14px 30px rgb(30 20 10 / .45);
+  }
+  .librito-cerrado:hover, .librito-cerrado:focus-visible { translate: 0 -8px; rotate: -1.5deg; }
+  .librito-cerrado:focus-visible { outline: 3px solid var(--color-naranja); outline-offset: 6px; }
+  .librito-cerrado img, .librito__pagina img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* Mientras llega el escaneo: una tapa editorial con el nombre */
+  .librito__tapa-vacia {
+    position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 12% 10%;
+    background: var(--color-azul); color: var(--color-hueso); text-align: left; border-radius: inherit;
+    box-shadow: inset 6px 0 10px -4px rgb(0 0 0 / .35);
+  }
+  .librito__tapa-vacia b { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: clamp(1.4rem, 2.6vw, 2.6rem); line-height: .9; }
+  .librito__tapa-vacia small { font-family: var(--font-mono); font-size: var(--text-meta-xs); text-transform: uppercase; opacity: .7; }
+  .librito-mesa__pista { font-size: clamp(20px, 1.8vw, 28px); }
+
+  /* Desgastado: papel amarillento, manchas, bordes gastados, una esquina doblada y el pliegue de tanto abrirlo.
+     Va encima de cada página y de la tapa (.librito__viejo), sin tocar los escaneos */
+  .librito-cerrado img, .librito__pagina img { filter: sepia(.32) saturate(.78) contrast(.93) brightness(.96); }
+  .librito-cerrado::after, .librito__pagina:not(.is-nada)::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 2; border-radius: inherit;
+    background:
+      radial-gradient(ellipse 22% 16% at 78% 84%, rgb(120 80 30 / .2), rgb(120 80 30 / .08) 60%, transparent 72%),
+      radial-gradient(circle at 18% 22%, transparent 9%, rgb(110 70 25 / .16) 10.2%, transparent 11.6%),
+      radial-gradient(ellipse 30% 22% at 12% 90%, rgb(90 60 20 / .14), transparent 70%),
+      radial-gradient(ellipse at 50% 50%, transparent 58%, rgb(70 45 15 / .38) 100%),
+      linear-gradient(rgb(200 160 90 / .12), rgb(200 160 90 / .12)),
+      url('/img/grano-papel.svg');
+    background-size: auto, auto, auto, auto, auto, 260px;
+    mix-blend-mode: multiply;
+    box-shadow: inset 0 0 0 1px rgb(60 40 15 / .25), inset 0 0 18px rgb(60 40 15 / .35);
+  }
+  /* el pliegue central: más gastado de tanto abrirlo */
+  .librito__lado--izq .librito__pagina:not(.is-nada)::before, .librito__lado--der .librito__pagina:not(.is-nada)::before {
+    content: ''; position: absolute; top: 0; bottom: 0; width: 18px; z-index: 3; pointer-events: none;
+  }
+  .librito__lado--izq .librito__pagina::before { right: 0; background: linear-gradient(90deg, transparent, rgb(40 25 8 / .35) 80%, rgb(255 245 220 / .25)); }
+  .librito__lado--der .librito__pagina::before { left: 0; background: linear-gradient(270deg, transparent, rgb(40 25 8 / .35) 80%, rgb(255 245 220 / .25)); }
+  /* la tapa cerrada: la esquina de abajo doblada */
+  .librito-cerrado::before {
+    content: ''; position: absolute; right: 0; bottom: 0; width: 14%; aspect-ratio: 1; z-index: 3; pointer-events: none;
+    background: linear-gradient(135deg, transparent 50%, #e8dcc0 50%, #c9b994 100%); box-shadow: -2px -2px 4px rgb(0 0 0 / .2);
+    clip-path: polygon(100% 0, 0 100%, 100% 100%);
+  }
+
+  .librito-capa {
+    position: fixed; inset: 0; z-index: 40; display: grid; grid-template-columns: 1fr minmax(260px, 320px); align-items: center; gap: clamp(20px, 3vw, 48px);
+    padding: 64px clamp(20px, 3vw, 48px) 24px; background: rgb(10 9 7 / .93); backdrop-filter: blur(6px); color: var(--color-hueso);
+    --serif: 'Instrument Serif', Georgia, serif; --boli: #a9bcff;
+  }
+  .librito-capa[hidden] { display: none; }
+  html.con-librito { overflow: hidden; }
+  .librito-capa__libro {
+    justify-self: center; position: relative; display: grid; grid-template-columns: 1fr 1fr;
+    height: min(90svh - 70px, (100vw - 400px) * .75); aspect-ratio: 4 / 3; transition: translate 1.25s cubic-bezier(.65, 0, .35, 1);
+    filter: drop-shadow(0 30px 40px rgb(0 0 0 / .5));
+  }
+  /* cerrado: la tapa sola, al centro; al final, la contratapa sola */
+  .librito-capa[data-pliego='portada'] .librito-capa__libro { translate: -25% 0; }
+  .librito-capa[data-pliego='contra'] .librito-capa__libro { translate: 25% 0; }
+  .librito__lado { position: relative; min-height: 0; }
+  .librito__lado > .librito__pagina { position: absolute; inset: 0; visibility: hidden; }
+  .librito__lado > .librito__pagina.is-activa, .cuaderno__cara > .librito__pagina { visibility: visible; position: absolute; inset: 0; }
+  .librito__pagina { overflow: hidden; isolation: isolate; /* el desgaste (multiply) se mezcla solo con su página, también mientras gira */ background: #f4f0e6 url('/img/grano-papel.svg'); background-size: 300px; background-blend-mode: multiply; color: #16130f; }
+  .librito__lado--izq .librito__pagina { border-radius: 4px 0 0 4px; box-shadow: inset -30px 0 30px -24px rgb(60 45 25 / .4); }
+  .librito__lado--der .librito__pagina { border-radius: 0 4px 4px 0; box-shadow: inset 30px 0 30px -24px rgb(60 45 25 / .4); }
+  .librito__pagina.is-nada { background: none; box-shadow: none; }
+  .librito__pagina--tapa { background: var(--color-azul); }
+  .librito__pagina--tapa .librito__tapa-vacia { border-radius: 0; }
+  .librito__vacia { position: absolute; inset: 8%; display: grid; place-content: center; gap: 6px; text-align: center; border: 1.5px dashed rgb(22 19 15 / .2);
+    font-family: var(--font-display); text-transform: uppercase; font-size: clamp(1.2rem, 2vw, 2rem); }
+  .librito__vacia small { font-family: 'Caveat', cursive; text-transform: none; font-size: 20px; color: rgb(22 19 15 / .5); }
+  .librito-capa__nota { display: flex; flex-direction: column; gap: 14px; }
+  /* La errata de la página 15: un círculo rojo a mano que se dibuja al llegar, y la nota cambia por la suya */
+  .librito__errata {
+    position: absolute; z-index: 4; left: calc(var(--l) * 1%); top: calc(var(--t) * 1%); width: calc(var(--w) * 1%); height: calc(var(--h) * 1%);
+    overflow: visible; pointer-events: none; rotate: -2deg; scale: 1.2 1.4;
+  }
+  .librito__errata path { fill: none; stroke: #f4f0e6; stroke-width: 2.4; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; filter: drop-shadow(0 0 1px rgb(0 0 0 / .4)); }
+  .librito-capa.con-errata .librito__pagina.is-activa .librito__errata path { animation: errata-traza 1.1s .9s cubic-bezier(.5, 0, .3, 1) forwards; }
+  @keyframes errata-traza { to { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) { .librito-capa.con-errata .librito__errata path { animation: none; stroke-dashoffset: 0; } }
+  .librito__papel {
+    position: absolute; z-index: 5; left: calc(var(--l) * 1%); top: calc(var(--t) * 1%); width: calc(var(--w) * 1%); rotate: var(--r);
+    padding: 16px 14px 12px; background: #fbf9f3; box-shadow: 0 6px 14px rgb(0 0 0 / .3), 0 1px 2px rgb(0 0 0 / .2);
+    font-family: 'Caveat', cursive; font-weight: 500; font-size: clamp(15px, 1.45vw, 22px); line-height: 1.05; color: #23409a;
+    opacity: 0; translate: 0 8px; transition: opacity .6s 1.6s, translate .6s 1.6s;
+  }
+  .librito__papel p { margin: 0 0 .45em; }
+  .librito__papel .librito__papel-marca { font-weight: 700; font-size: 1.2em; color: #c8321e; }
+  .librito__papel .pieza__cinta { position: absolute; top: -9px; left: 50%; translate: -50% 0; width: 34%; height: 18px; }
+  .librito-capa.con-errata .librito__pagina.is-activa .librito__papel, .cuaderno__cara .librito__papel { opacity: 1; translate: none; }
+  .librito-capa__kicker { margin: 0; font-family: var(--font-mono); font-size: var(--text-meta-xs); text-transform: uppercase; letter-spacing: .08em; color: var(--color-amarillo); }
+  .librito-capa .cuaderno__titulo { font-size: clamp(2.2rem, 3.4vw, 4rem); }
+  .librito-capa .librito-nota p { font-size: clamp(1rem, 1.25vw, 1.35rem); }
+  .librito-capa__pasar { display: flex; align-items: center; gap: 14px; margin-top: 10px; font-family: var(--font-mono); font-size: var(--text-meta-sm); }
+  .librito-capa .historia__cerrar { position: absolute; top: 18px; right: clamp(24px, 4vw, 64px); }
+  @media (max-width: 900px) {
+    .librito-capa { grid-template-columns: 1fr; align-content: start; overflow-y: auto; padding: 76px 14px 30px; }
+    .librito-capa__libro { height: auto; width: 100%; }
+    .librito-capa[data-pliego='portada'] .librito-capa__libro, .librito-capa[data-pliego='contra'] .librito-capa__libro { translate: none; }
+    .librito-cerrado { width: 62%; }
+    .librito-mesa { position: relative; padding: 20px 0; }
   }
 }
