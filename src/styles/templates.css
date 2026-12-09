@@ -16,6 +16,7 @@
     margin: 0; font-family: var(--font-display); font-weight: 400; text-transform: uppercase;
     font-size: var(--text-titulo); line-height: var(--text-titulo--line-height); letter-spacing: 0;
   }
+  .proyecto__aprendi-texto { margin: 0; max-width: 46ch; font-family: var(--font-editorial); font-weight: 300; font-size: var(--text-cita); line-height: var(--text-cita--line-height); text-wrap: pretty; }
   .proyecto__rakun { margin: 0; display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: var(--text-meta); text-transform: uppercase; }
   .proyecto__nav { display: flex; justify-content: space-between; gap: 24px; padding-top: 40px; border-top: 1.5px solid var(--tono-line); }
   .proyecto__nav a { display: flex; flex-direction: column; gap: 8px; text-decoration: none; max-width: 45%; }

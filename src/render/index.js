@@ -194,7 +194,7 @@ export function project(ctx) {
 
     <section class="proyecto__aprendi" data-reveal>
       <h2>${esc(ctx.t('project.learned'))}</h2>
-      <span class="todo">${esc(ctx.t('project.todoLearned'))}</span>
+      ${p.learned ? `<p class="proyecto__aprendi-texto">${esc(loc(p.learned, ctx.lang))}</p>` : `<span class="todo">${esc(ctx.t('project.todoLearned'))}</span>`}
     </section>
 
     <p class="proyecto__rakun">${esc(ctx.t('project.production'))} RAKÜN ${RakunEye()}</p>

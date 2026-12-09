@@ -107,8 +107,8 @@ export const escenas = [
         id: 'redes', fase: 'focus',
         izq: [
           { boceto: '/media/historia/dibujos/gesto-mujer-3.webp', l: 78, t: 22, w: 16, r: -2 },
-          { id: 'celular', nota: 'cuaderno.redes.d1', ...clip('09-redes'), l: 8, t: 42, w: 76, r: -1.5 },
-          { mano: 'm1', l: 10, t: 88, w: 80, r: -2 },
+          { id: 'celular', nota: 'cuaderno.redes.d1', ...clip('09-redes'), l: 10, t: 40, w: 66, r: -1.5 },
+          { mano: 'm1', l: 10, t: 89, w: 80, r: -2 },
         ],
         der: [
           { id: 'vuelvo', nota: 'cuaderno.redes.d2', ...clip('10-vuelvo'), l: 4, t: 33, w: 76, r: 1.5 },
