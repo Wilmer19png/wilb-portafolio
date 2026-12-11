@@ -69,7 +69,6 @@ export default {
     frames: 'Fotogramas',
     learned: 'Lo que aprendí',
     production: 'Una producción',
-    todoFirstPerson: 'TODO · Wilmer reescribe la sinopsis en primera persona',
     todoLearned: 'TODO · Wilmer escribe una frase: lo que aprendí',
   },
   about: {

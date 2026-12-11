@@ -69,7 +69,6 @@ export default {
     frames: 'Frames',
     learned: 'What I learned',
     production: 'A production by',
-    todoFirstPerson: 'TODO · Wilmer rewrites the synopsis in first person',
     todoLearned: 'TODO · Wilmer adds one sentence: what I learned',
   },
   about: {

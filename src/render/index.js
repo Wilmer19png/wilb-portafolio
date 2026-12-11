@@ -177,7 +177,7 @@ export function project(ctx) {
     <div class="proyecto__cuerpo">
       <div class="proyecto__texto" data-reveal>
         <p class="proyecto__sinopsis">${esc(loc(p.summary, ctx.lang))}</p>
-        <span class="todo">${esc(ctx.t('project.todoFirstPerson'))}</span>
+        ${p.description ? `<p class="proyecto__descripcion">${esc(loc(p.description, ctx.lang))}</p>` : ''}
       </div>
       <aside class="proyecto__creditos" data-reveal style="--d:.12s">
         ${Tape({ variant: 'marca' })}
